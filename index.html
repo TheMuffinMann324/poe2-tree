@@ -52,6 +52,10 @@ section{padding:56px 0}
 .hero h1{margin-top:10px}
 .hero .sub{font-size:16px;margin-top:12px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.warn{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:16px 18px;border-radius:var(--r);border:1px solid rgba(224,164,88,.55);background:rgba(224,164,88,.09)}
+.warn svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--warn);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;margin-top:1px}
+.warn strong{display:block;font-size:16px;color:#f3c98d}
+.warn p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:95ch}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
 .stat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .stat b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -190,6 +194,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
     <h1>Path of Exile 2 · 1.0 passive tree</h1>
     <p class="sub">The rebuilt tree as far as public footage shows it, combining the ExileCon 2026 overview, the keynote pans, frames from creator playtests and a community socket map, with every node whose text has appeared on screen.</p>
     <div class="meta"><span class="pill"><span class="dot"></span>Patch notes expected around 4 December</span><span class="pill">Launch 11 December 2026</span><span class="pill">Updated 30 November 2026</span></div>
+    <div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><strong>Everything here is subject to change before launch, and most of it probably already has.</strong><p>This page is built from pre-release ExileCon demos and playtest builds, not the live game. Node names, numbers, positions and whole clusters can differ in 1.0. Treat it as information to get an early understanding of the new tree, not as a build planner, and check the official patch notes once they are out.</p></div></div>
     <div class="stats" aria-label="Key figures">
       <div class="stat"><b id="fNodes">4,134</b><span>Nodes located on the map</span></div>
       <div class="stat"><b id="fS">60</b><span>Jewel sockets, up from 18</span></div>
@@ -325,7 +330,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
         <a href="https://kami-labs.fr/en/path-of-exile-2/builds-poe2-1-0-arbre-passif-uniques/">Kami Labs · builds and the 1.0 tree</a>
       </div>
     </div>
-    <div class="fine"><span>Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games.</span><span>Path of Exile 2 and its art belong to Grinding Gear Games.</span></div>
+    <div class="fine"><span>All information is pre-release and subject to change before launch.</span><span>Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games.</span><span>Path of Exile 2 and its art belong to Grinding Gear Games.</span></div>
   </div>
 </footer>
 

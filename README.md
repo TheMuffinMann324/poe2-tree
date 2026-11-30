@@ -8,7 +8,9 @@ An unofficial fan reconstruction of the Path of Exile 2 1.0 passive skill tree, 
 - Exact tooltip text for every node shown on screen so far, pinned to its node where it could be located
 - A link to the exact moment each node appears in its source video
 
-This is pre-release information and can change before the 11 December 2026 launch.
+> [!WARNING]
+> **Everything here is subject to change before launch, and most of it probably already has.**
+> This is built from pre-release ExileCon demos and playtest builds, not the live game. Node names, numbers, positions and whole clusters can differ in 1.0. Use it to get an early understanding of the new tree, not as a build planner, and check the official patch notes once they are out.
 
 ## Credits
 
