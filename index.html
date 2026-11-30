@@ -4,230 +4,332 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PoE2 1.0 Passive Tree</title>
+<meta name="description" content="Fan reconstruction of the Path of Exile 2 1.0 passive skill tree from ExileCon 2026 and creator playtest footage: interactive map, every revealed node, jewel sockets and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday reference for players, dense and exact, a game's own night world
-   IDEA the in-game Passive Skills screen: brass lines on black, tooltip boxes with blue mod text
-   PICTURE the reconstructed 1.0 tree itself, pannable and zoomable, with pins on what was identified
-   COLOUR near-black ground, brass #c9a25e lines, magic-mod blue #9a9aff, ember #e2683c for keystones
-   TYPE Alegreya SC (close to the game's small-caps lettering) + Alegreya Sans
-   LAYOUT title strip, map full width under it with a pin card; then nodes, rules, footage, method */
-:root{color-scheme:dark;--bg:#090b10;--panel:#11141b;--panel2:#161a23;--line:#2b3040;--brass:#c9a25e;--brass2:#8c7040;--ink:#e8e3d8;--mute:#a19b8e;--mod:#9a9aff;--ember:#e2683c;--good:#7cc47c}
+/* VOICE reference tool for players: calm, exact, trustworthy
+   IDEA a data product page (like a good build planner): nav, summary, the tool, then the evidence
+   PICTURE the interactive tree in an app frame with a toolbar and an inspector panel
+   COLOUR graphite surfaces, off-white ink, PoE gold as the single accent, periwinkle for mod text
+   TYPE Inter throughout, tabular figures for numbers
+   LAYOUT sticky nav; hero with four stat tiles; map + inspector; nodes with filters; tables; sources */
+:root{color-scheme:dark;--bg:#0c0e12;--s1:#12151b;--s2:#171b23;--s3:#1d222c;--line:#262c37;--line2:#323947;--ink:#e7e9ee;--ink2:#c3c8d2;--mute:#8b93a3;--gold:#d6a84f;--gold2:#a8833c;--mod:#9eacff;--ok:#5cc489;--warn:#e0a458;--bad:#e46a5e;--r:10px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--brass)}
-h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.6vw,50px);color:var(--brass)}
-h2{font-size:clamp(26px,3vw,34px);color:var(--brass);margin-bottom:6px}
-.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);max-width:68ch;margin:8px 0 0}
-.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;padding-bottom:18px}
-.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
-.figs b{display:block;font:700 clamp(26px,3vw,34px)/1 "Alegreya SC",serif;color:var(--ink);white-space:nowrap}
-.figs span{font-size:14px;color:var(--mute)}
-.viewer{position:relative;height:min(78vh,860px);min-height:420px;background:#05060a;border-block:1px solid var(--line);overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px);font-weight:700}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+h3{font-size:16px;font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+section{padding:56px 0}
+.eyebrow{font-size:13px;font-weight:600;color:var(--gold)}
+.sub{color:var(--mute);max-width:70ch;margin:8px 0 0}
+.shead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,14,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,#e8c070,#9c7430);display:grid;place-items:center}
+.mark svg{width:16px;height:16px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:8px}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--ink2);font-size:14px;font-weight:500;padding:8px 10px;border-radius:7px;white-space:nowrap}
+.links a:hover{background:var(--s2);color:var(--ink);text-decoration:none}
+.navr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.gh{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid var(--line2);color:var(--ink2)}
+.gh:hover{background:var(--s2)}
+.gh svg{width:18px;height:18px;fill:currentColor}
+/* hero */
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(900px 320px at 85% -10%,rgba(214,168,79,.10),transparent 70%)}
+.hero h1{margin-top:10px}
+.hero .sub{font-size:16px;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+/* map app */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--s1)}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--s2)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.tb{font:500 13px Inter,sans-serif;height:36px;min-width:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--s1);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tb:hover{border-color:#46505f;color:var(--ink)}
+.tb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tb[aria-pressed=true]{background:rgba(214,168,79,.12);border-color:rgba(214,168,79,.55);color:var(--ink)}
+.tb .sw{width:10px;height:10px;border-radius:50%;border:2px solid}
+.viewer{position:relative;height:min(74vh,800px);min-height:440px;background:#07080b;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
 .viewer.drag{cursor:grabbing}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .stage img{display:block;width:100%;height:100%;pointer-events:none}
+.hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:var(--ink2);background:rgba(12,14,18,.82);border:1px solid var(--line);padding:5px 10px;border-radius:7px;pointer-events:none}
 .pin{position:absolute;width:0;height:0;border:0;padding:0;background:none;cursor:pointer}
-.pin i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid var(--brass);background:rgba(9,11,16,.35);box-shadow:0 0 0 2px #000;transform:scale(var(--inv));transition:border-color .15s}
-.pin.start i{border-radius:6px;rotate:45deg;border-color:#e8e3d8}
-.pin.key i{border-color:var(--ember)}
+.pin i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid var(--gold);background:rgba(12,14,18,.3);box-shadow:0 0 0 2px #000;transform:scale(var(--inv));transition:border-color .15s}
+.pin.start i{border-radius:6px;rotate:45deg;border-color:#e7e9ee}
+.pin.key i{border-color:var(--bad)}
 .pin.sock i{border-color:#7fb4ff}
+.pin:hover i,.pin.on i{border-color:#fff;background:rgba(255,255,255,.18)}
+.pin:focus-visible i{outline:3px solid #fff;outline-offset:3px}
 .nl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .nl circle{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.75}
 .nl.off circle:not(#sel),.far .nl circle:not(#sel){display:none}
 #sel{fill:none;stroke:#fff;stroke-width:3;opacity:1}
 .sk{position:absolute;width:0;height:0;pointer-events:none}
-.sk::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:5px solid #ff4d4d;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,77,77,.6);transform:scale(clamp(.6,calc(var(--inv) * .22),3))}
-.pin:hover i,.pin.on i{border-color:#fff;background:rgba(255,255,255,.18)}
-.pin:focus-visible i{outline:3px solid #fff;outline-offset:3px}
-.tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
-.tools button,.btn{font:500 15px "Alegreya Sans",sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:6px;border:1px solid var(--brass2);background:rgba(17,20,27,.92);color:var(--ink);cursor:pointer}
-.tools button:hover,.btn:hover{border-color:var(--brass)}
-.tools button:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-.mapwrap{position:relative}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:10px max(4vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid}
-.card{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));z-index:2}
-.tip{background:rgba(6,7,10,.96);border:1px solid #6b5a3a;border-radius:4px;overflow:hidden}
-.tip h3{font-size:20px;text-align:center;padding:9px 12px;background:linear-gradient(#1d1a14,#0f0d0a);border-bottom:1px solid #6b5a3a;color:#efe6d0}
-.tip .k{display:block;font:500 13px "Alegreya Sans",sans-serif;color:var(--mute);margin-top:2px;letter-spacing:0}
-.tip .b{padding:10px 14px 12px}
+.sk::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:5px solid #ff5a4f;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,90,79,.55);transform:scale(clamp(.6,calc(var(--inv) * .22),3))}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:min(74vh,800px);min-height:440px}
+.side .lab{font-size:12px;font-weight:600;color:var(--mute);padding:14px 16px 8px}
+.card{padding:0 12px 12px;overflow:auto;flex:1}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0;padding:12px 16px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid;flex:none}
+/* node cards */
+.tip{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .tip{background:var(--s2)}
+.tip .th{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:12px 14px 4px}
+.tip h3{font-size:15px}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s3);color:var(--ink2);white-space:nowrap;border:1px solid var(--line2)}
+.badge.nt{color:var(--gold);border-color:rgba(214,168,79,.4)}
+.badge.ks{color:var(--bad);border-color:rgba(228,106,94,.45)}
+.tip .b{padding:4px 14px 12px;flex:1}
 .tip p{margin:0 0 4px}
-.mod{color:var(--mod)}
-.flav{color:#b9864d;font-style:italic;margin-top:8px!important}
-.meta{font-size:14px;color:var(--mute);margin-top:8px!important}
-.hint{position:absolute;left:50%;top:12px;translate:-50% 0;font-size:14px;color:var(--mute);background:rgba(9,11,16,.85);padding:4px 10px;border-radius:4px;pointer-events:none;white-space:nowrap}
-.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:18px}
-.nodes .tip{display:flex;flex-direction:column}
-.nodes .b{flex:1}
-.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0;padding:0;cursor:zoom-in;background:#000}
+.mod{color:var(--mod);font-size:14px}
+.flav{color:#c89a5c;font-style:italic;font-size:14px;margin-top:8px!important}
+.note{color:var(--ink2);font-size:14px}
+.tf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.tf a{margin-left:auto}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.st.y i{background:var(--ok)}
+.st.n i{background:var(--warn)}
+.flyto{font:600 13px Inter,sans-serif;background:none;border:0;padding:0;color:var(--ok);cursor:pointer}
+.flyto:hover{text-decoration:underline}
+.opt{border-left:2px solid var(--line2);padding-left:10px;margin:6px 0 8px!important}
+.ol{font-size:12px;color:var(--mute)}
+.thumb{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:zoom-in;background:#000;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb.crop{aspect-ratio:auto;max-height:150px;overflow:hidden}
+.thumb.crop{aspect-ratio:auto;max-height:120px;overflow:hidden}
 .thumb.crop img{height:auto;object-fit:contain;object-position:left top}
-.grp{font-size:24px;color:var(--ink);margin:30px 0 0}
-.find{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
-.find input{font:16px "Alegreya Sans",sans-serif;min-height:44px;width:min(260px,60vw);padding:0 12px;border-radius:6px;border:1px solid var(--brass2);background:var(--panel);color:var(--ink)}
-.find input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative}
+.search svg{position:absolute;left:11px;top:50%;translate:0 -50%;width:16px;height:16px;stroke:var(--mute);fill:none}
+.search input{font:15px Inter,sans-serif;height:40px;width:min(300px,80vw);padding:0 12px 0 34px;border-radius:9px;border:1px solid var(--line2);background:var(--s1);color:var(--ink)}
+.search input:focus{outline:2px solid rgba(214,168,79,.6);outline-offset:0;border-color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 13px Inter,sans-serif;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:#46505f}
+.chip[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.chip small{opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .empty{color:var(--mute);margin-top:16px}
-.flyto{background:none;border:0;padding:0;color:var(--good);font:inherit;cursor:pointer;text-decoration:underline}
-.opt{border-left:2px solid #6b5a3a;padding-left:8px;margin:4px 0 6px!important}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mute);margin-right:6px;white-space:nowrap}
-.tag.y{border-color:#4f7d4f;color:var(--good)}
-.tag.n{border-color:#7d5a3a;color:#d9a36a}
+.count{font-size:13px;color:var(--mute)}
+/* tables */
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.tbl{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin-top:14px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font:700 15px "Alegreya Sans",sans-serif;color:var(--mute)}
-td:first-child{width:52%}
-.alt{background:var(--panel)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:16px}
-.gal figure{flex:0 0 min(78vw,420px);scroll-snap-align:start;margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.gal figcaption{padding:8px 12px 12px;font-size:15px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:600;color:var(--mute);background:var(--s2)}
+td:first-child{width:58%;color:var(--ink)}
+td{color:var(--ink2);font-size:14px}
+td a{white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.tag.y i{background:var(--ok)}
+.tag.d i{background:#7fb4ff}
+.tag.p i{background:var(--warn)}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(78vw,360px);scroll-snap-align:start;margin:0;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gal .thumb{border-bottom:1px solid var(--line)}
+.gal figcaption{padding:10px 14px 12px;font-size:13px;color:var(--ink2)}
 .gal figcaption a{white-space:nowrap}
-.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;margin-top:12px}
-.cols ul{margin:8px 0 0;padding-left:20px}
-.cols li{margin-bottom:6px}
-.src a{display:inline-block;margin:0 14px 6px 0}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px;z-index:9}
+/* method */
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.panel ol,.panel ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14px}
+.panel li{margin-bottom:8px}
+.panel li::marker{color:var(--gold2)}
+/* footer */
+footer{padding:48px 0 40px;border-top:1px solid var(--line)}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+.srcs h3{font-size:13px;color:var(--mute);margin-bottom:10px}
+.srcs a{display:block;color:var(--ink2);font-size:14px;padding:3px 0}
+.srcs a:hover{color:var(--gold)}
+.fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.lb{position:fixed;inset:0;background:rgba(5,6,8,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px;z-index:30}
 .lb.open{display:flex}
-.lb img{max-width:100%;max-height:82vh;border:1px solid var(--line)}
-.lb p{margin:0;color:var(--ink);text-align:center}
-footer{font-size:14px;color:var(--mute)}
-@media(max-width:760px){.figs{grid-template-columns:repeat(3,auto)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.viewer{height:62vh;min-height:360px}.card{position:static;width:auto;margin:0 16px}.hint{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;width:auto!important}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
-@media(prefers-reduced-motion:reduce){.stage{transition:none!important}}
+.lb img{max-width:100%;max-height:82vh;border-radius:8px;border:1px solid var(--line)}
+.lb p{margin:0;color:var(--ink2);text-align:center}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);max-height:none;min-height:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.srcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pill.hide{display:none}}
+@media(max-width:700px){.links{display:none}section{padding:40px 0}.viewer{height:60vh;min-height:360px}.hint{display:none}.srcs{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;width:auto!important}.stack td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--mute)}.tf a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap top">
-    <div>
-      <h1>PoE2 1.0 Passive Tree</h1>
-      <p class="lede">The rebuilt tree as far as the public footage shows it: the full ExileCon overview, sharpened with the keynote pans and 87 frames from creators' playtest videos, plus every node whose text has been on screen. Patch notes are not out yet; GGG said they come about a week before the 11 December launch.</p>
-    </div>
-    <div class="figs" aria-label="Key figures">
-      <div><b id="fNodes">4,134</b><span>nodes located on the map</span></div>
-      <div><b id="fS">60</b><span>jewel sockets mapped, was 18</span></div>
-      <div><b id="fN">41</b><span>nodes with text shown</span></div>
-      <div><b id="fP">24</b><span>of them pinned on the map</span></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4" fill="#1a1408"/><circle cx="8" cy="2.4" r="1.4" fill="#1a1408"/><circle cx="13" cy="10.8" r="1.4" fill="#1a1408"/><circle cx="3" cy="10.8" r="1.4" fill="#1a1408"/><path d="M8 3.8V5.6M11.8 10.1 10.1 9.1M4.2 10.1 5.9 9.1" stroke="#1a1408" stroke-width="1.2"/></svg></span>PoE2 Tree 1.0</a>
+    <div class="links"><a href="#map">Map</a><a href="#nodes">Nodes</a><a href="#changes">Changes</a><a href="#footage">Footage</a><a href="#method">Method</a><a href="#sources">Sources</a></div>
+    <div class="navr"><span class="pill hide"><span class="dot"></span>Pre-release</span><a class="gh" href="https://github.com/TheMuffinMann324/poe2-tree" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Unofficial fan reconstruction</span>
+    <h1>Path of Exile 2 · 1.0 passive tree</h1>
+    <p class="sub">The rebuilt tree as far as public footage shows it, combining the ExileCon 2026 overview, the keynote pans, frames from creator playtests and a community socket map, with every node whose text has appeared on screen.</p>
+    <div class="meta"><span class="pill"><span class="dot"></span>Patch notes expected around 4 December</span><span class="pill">Launch 11 December 2026</span><span class="pill">Updated 30 November 2026</span></div>
+    <div class="stats" aria-label="Key figures">
+      <div class="stat"><b id="fNodes">4,134</b><span>Nodes located on the map</span></div>
+      <div class="stat"><b id="fS">60</b><span>Jewel sockets, up from 18</span></div>
+      <div class="stat"><b id="fN">41</b><span>Nodes with exact text</span></div>
+      <div class="stat"><b id="fP">24</b><span>Pinned to their node</span></div>
     </div>
   </div>
 </header>
 
-<section aria-label="Passive tree map" class="mapwrap">
-  <p class="legend"><span><i style="border-color:#cfc6b4"></i>Small passive</span><span><i style="border-color:#e6b35a"></i>Notable</span><span><i style="border-color:#ff6a3d"></i>Large, likely keystone</span><span><i style="border-color:#ff4d4d;border-width:3px"></i>Jewel socket</span><span><i style="border-color:#7cf07c"></i>Text known</span></p>
-  <div class="viewer" id="viewer">
-    <div class="stage" id="stage"><img id="map" src="img/map_small.jpg" alt="The Path of Exile 2 1.0 passive skill tree, reconstructed from ExileCon 2026 footage"></div>
-    <div class="hint">Drag to pan, scroll or pinch to zoom. Zoom in to see every node outlined; click one for its details</div>
-    <div class="tools">
-      <button id="zin" aria-label="Zoom in">+</button>
-      <button id="zout" aria-label="Zoom out">&minus;</button>
-      <button id="fit">Fit</button>
-      <button id="pins" aria-pressed="true">Pins</button>
-      <button id="socks" aria-pressed="true">Sockets</button>
-      <button id="nodesB" aria-pressed="true">Nodes</button>
+<section id="map" aria-label="Passive tree map">
+  <div class="wrap">
+    <div class="shead"><div><h2>Interactive tree</h2><p class="sub">Drag to pan, scroll or pinch to zoom. Zoom in to see every node outlined, then click any node to inspect it.</p></div></div>
+    <div class="app">
+      <div class="bar">
+        <div class="seg">
+          <button class="tb" id="pins" aria-pressed="true"><span class="sw" style="border-color:var(--gold)"></span>Pins</button>
+          <button class="tb" id="socks" aria-pressed="true"><span class="sw" style="border-color:#ff5a4f"></span>Sockets</button>
+          <button class="tb" id="nodesB" aria-pressed="true"><span class="sw" style="border-color:#cfc6b4"></span>Node outlines</button>
+        </div>
+        <div class="seg">
+          <button class="tb" id="zout" aria-label="Zoom out">&minus;</button>
+          <button class="tb" id="zin" aria-label="Zoom in">+</button>
+          <button class="tb" id="fit">Fit</button>
+        </div>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="stage" id="stage"><img id="map" src="img/map_small.jpg" alt="The Path of Exile 2 1.0 passive skill tree, reconstructed from ExileCon 2026 footage"></div>
+        <div class="hint">Click a node or pin for details</div>
+      </div>
+      <aside class="side" aria-label="Inspector">
+        <div class="lab">Inspector</div>
+        <div class="card" id="card"></div>
+        <p class="legend"><span><i style="border-color:#cfc6b4"></i>Small passive</span><span><i style="border-color:#e6b35a"></i>Notable</span><span><i style="border-color:#ff6a3d"></i>Likely keystone</span><span><i style="border-color:#ff5a4f;border-width:3px"></i>Jewel socket</span><span><i style="border-color:#7cf07c"></i>Text known</span><span><i style="border-color:var(--gold)"></i>Pin</span></p>
+      </aside>
     </div>
   </div>
-  <div class="card" id="card"></div>
 </section>
 
-<section class="band">
+<section id="nodes" class="alt">
   <div class="wrap">
-    <div class="row"><h2>Every node shown so far</h2><label class="find"><span>Search nodes</span><input id="q" type="search" placeholder="poison, trap, glory…" autocomplete="off"></label></div>
-    <p class="lede">Text copied exactly from the tooltips on screen, with a link to the moment it appears. "On the map" nodes have a pin; pick one to fly there.</p>
+    <div class="shead">
+      <div><h2>Revealed nodes</h2><p class="sub">Tooltip text copied exactly from the footage, each linked to the moment it appears.</p></div>
+      <div class="tools"><label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke-width="1.6"/></svg><input id="q" type="search" placeholder="Search poison, trap, glory…" aria-label="Search nodes" autocomplete="off"></label></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter nodes"></div>
     <p class="empty" id="none" hidden>No node matches that search.</p>
-    <h3 class="grp" id="g-tree">Main tree, from the creator playtests</h3>
+    <h3 class="grp" id="g-tree">Main tree · creator playtests</h3>
     <div class="nodes" id="nodes-tree"></div>
-    <h3 class="grp" id="g-key">Main tree, from the ExileCon keynote</h3>
+    <h3 class="grp" id="g-key">Main tree · ExileCon keynote</h3>
     <div class="nodes" id="nodes-key"></div>
-    <h3 class="grp" id="g-knight">Ascendancies (Knight and Infernalist)</h3>
+    <h3 class="grp" id="g-knight">Ascendancies</h3>
     <div class="nodes" id="nodes-knight"></div>
   </div>
 </section>
 
-<section class="band alt">
+<section id="changes">
   <div class="wrap">
-    <h2>What changes in how the tree works</h2>
-    <p class="lede">Each line says where it came from. Stage and on-screen items are firm; interview remarks are what developers said, not final patch text.</p>
-    <div class="scroll"><table class="stack" id="rules"><thead><tr><th>Change</th><th>Status</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    <div class="shead"><div><h2>What changes in how the tree works</h2><p class="sub">On-stage and on-screen items are firm. Interview remarks are what developers said, not final patch text.</p></div></div>
+    <div class="tbl scroll"><table class="stack" id="rules"><thead><tr><th>Change</th><th>Evidence</th><th>Source</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
-<section class="band">
+<section id="footage" class="alt">
   <div class="wrap">
-    <div class="row"><h2>Footage</h2><div><button class="btn" id="gprev" aria-label="Previous frames">&larr;</button> <button class="btn" id="gnext" aria-label="Next frames">&rarr;</button></div></div>
+    <div class="shead"><div><h2>Footage</h2><p class="sub">Key frames from the keynote and playtests. Click to enlarge.</p></div><div class="seg"><button class="tb" id="gprev" aria-label="Previous frames">&larr;</button><button class="tb" id="gnext" aria-label="Next frames">&rarr;</button></div></div>
     <div class="gal" id="gal" tabindex="0" aria-label="Frames from the keynote and playtests"></div>
   </div>
 </section>
 
-<section class="band alt">
-  <div class="wrap cols">
-    <div>
-      <h2>How the map was made</h2>
-      <ul>
-        <li>The base is the one-minute ExileCon clip of the whole tree. It was averaged over 842 frames to strip compression noise, then upscaled four times.</li>
-        <li>The keynote's two slow pans (56:00 and 56:20) were cut into frames with ffmpeg and stitched by phase correlation. A median blend removed the moving cursor.</li>
-        <li>Those pans and the Shadow close-up were aligned onto the base with SIFT feature matching (250 to 550 matching points each, no rotation) and tone-matched.</li>
-        <li>22 creator videos were scanned a frame a second for the Passive Skills banner. 496 tree frames from five playtests were aligned the same way and 87 were kept. Each pixel takes the median of the frames that cover it, so a tooltip or cursor seen once drops out. Tooltip text, webcams and HUD were masked first.</li>
-        <li>The jewel sockets come from a community stitch of the whole tree with every socket circled. The 60 circles were found automatically, then the stitch was aligned to the map (over 8,000 matching points), which also filled in the top edge of the tree. One circled socket lands 5 px from the socket shown in the keynote pan.</li>
-        <li>Every node was found with a multi-scale blob detector on the clean ExileCon overview and sorted by size: 3,460 small passives, 568 notables, 45 large nodes (likely keystones), plus the 60 sockets. Click any of them on the map.</li>
-        <li>Each tooltip's node was found from the cursor tip, placed by aligning the frame, then checked by eye: the frame and the map are shown side by side with every node numbered, and the pin goes on the node whose cluster shape matches.</li>
-        <li>Every playtest frame is checked patch by patch against the overview. Patches that disagree fall back to the overview, so nothing sharp contradicts it.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Limits</h2>
-      <ul>
-        <li>Roughly half the tree is sharp (centre, right, bottom and lower left). The upper left and top are only as sharp as a 1080p overview.</li>
-        <li>Lit paths come from several different characters, so they do not form one build.</li>
-        <li>The keynote's close-up shots were an earlier build in places: one shows no socket where the overview, two playtests and the community stitch all have one. P4wnyhof's Shadow footage also sits slightly off the overview in places (about 30 px near the hazard triangle), so its nodes were matched by cluster shape and pinned to the overview's node.</li>
-        <li>Node detection misses a few nodes beside big glowing ones, and size classes are estimates. Node text is only known where footage showed a tooltip.</li>
-        <li>Listed but not pinned: Excruciation, Withering Disintegration, the four keynote gameplay notables and four close-ups from P4wnyhof's Duelist video.</li>
-        <li>Searing Heat and Escalating Toxins were partly hidden on screen; the missing words are marked with an ellipsis.</li>
-        <li>This is a pre-release build. Numbers and layout can still change before 11 December.</li>
-      </ul>
+<section id="method">
+  <div class="wrap">
+    <div class="shead"><div><h2>Method and limits</h2><p class="sub">How the map was assembled, and what it cannot tell you yet.</p></div></div>
+    <div class="cols">
+      <div class="panel">
+        <h3>How the map was made</h3>
+        <ol>
+          <li>The base is the one-minute ExileCon clip of the whole tree, averaged over 842 frames to remove compression noise and upscaled four times.</li>
+          <li>The keynote's two slow pans were cut into frames with ffmpeg, stitched by phase correlation, and median-blended to remove the cursor.</li>
+          <li>Pans and close-ups were aligned to the base with SIFT feature matching and tone-matched.</li>
+          <li>22 creator videos were scanned for the Passive Skills screen. 496 tree frames from five playtests were aligned and 87 kept; each pixel takes the median of the frames covering it, after masking tooltips, webcams and HUD.</li>
+          <li>Every playtest frame is checked patch by patch against the overview, and disagreeing patches fall back to the overview.</li>
+          <li>The 60 jewel sockets come from a community stitch of the whole tree, aligned with over 8,000 matching points.</li>
+          <li>Nodes were found with a multi-scale blob detector: 3,460 small passives, 568 notables and 45 likely keystones.</li>
+          <li>Each tooltip's node was located from the cursor, then confirmed by comparing the frame and the map side by side with every node numbered.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Limits</h3>
+        <ul>
+          <li>Roughly half the tree is sharp. The upper left and top are only as sharp as a 1080p overview.</li>
+          <li>Lit paths come from several characters and do not form one build.</li>
+          <li>Some keynote close-ups and P4wnyhof's Shadow footage come from slightly different builds; their nodes were matched by cluster shape and pinned to the overview.</li>
+          <li>Node detection misses a few nodes beside large glows, and size classes are estimates.</li>
+          <li>Listed but not pinned: Excruciation, Withering Disintegration, the four keynote gameplay notables and four close-ups from P4wnyhof's Duelist video.</li>
+          <li>Searing Heat and Escalating Toxins were partly hidden on screen; missing words are shown as an ellipsis.</li>
+          <li>Pre-release build: numbers and layout can change before launch.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="band">
-  <div class="wrap src">
+<footer id="sources">
+  <div class="wrap">
     <h2>Sources</h2>
-    <a href="https://www.youtube.com/watch?v=yul3Bt_irNY&t=3270s">ExileCon 2026 keynote, tree segment</a>
-    <a href="https://www.youtube.com/watch?v=bGS9DwVkZDc">1.0 skill tree from ExileCon (full view)</a>
-    <a href="https://www.youtube.com/watch?v=a99hc0uDcPY">Behind the scenes interview with Jonathan and Mark</a>
-    <a href="https://www.youtube.com/watch?v=1l_XWh5Weac">ExileCon 2026 PoE2 Q&amp;A</a>
-    <a href="https://www.youtube.com/watch?v=3pV-x0E1v7o">The new passive tree and Weapon Master</a>
-    <a href="https://www.youtube.com/watch?v=_6jYdfol8Pg">Hidden 1.0 changes</a>
-    <a href="https://www.youtube.com/watch?v=QV-IcWqo4uA">cArn_: Duelist, swords and Act 5</a>
-    <a href="https://www.youtube.com/watch?v=-Zcoqb4Li0o">Kondyss: Duelist before launch</a>
-    <a href="https://www.youtube.com/watch?v=47YFmNhOJ_0">aer0planeGaming: traps in Act 5</a>
-    <a href="https://www.youtube.com/watch?v=IdkA4ZJs3bo">P4wnyhof: Shadow</a>
-    <a href="https://www.youtube.com/watch?v=yBeJ6zpV-as">P4wnyhof: Duelist for 5 hours</a>
-    <a href="https://www.youtube.com/watch?v=NglnkxIue1M">XKOMODOTCOM: Shadow, Duelist and Act 5</a>
-    <a href="https://www.youtube.com/watch?v=3ZkSOgvr2bs">Palsteron: playing Shadow</a>
-    <a href="https://www.youtube.com/watch?v=8FKW2rKJyxA">ExileCon 2026 Day 1 livestream (hands-on demos)</a>
-    <a href="https://www.youtube.com/watch?v=8CEAhCzmXJM">ExileCon 2026 Day 2 livestream</a>
-    <a href="https://www.youtube.com/watch?v=Ue-u50j9v7E">FunkehChicken: totem changes in the playtest demos</a>
-    <a href="https://www.youtube.com/watch?v=p2d2yBwFbFY">FunkehChicken: Infernalist changes</a>
-    <a href="https://imgur.com/a/spliced-tree-with-all-of-jewel-sockets-highlighted-GmwfVIa">Spliced tree with all jewel sockets highlighted (imgur)</a>
-    <a href="https://outputlag.com/news/path-of-exile-2-1-0-rebuilds-the-passive-tree-with-around-60-jewel-sockets-and-reworks-support-gems/">Outputlag: tree rebuild</a>
-    <a href="https://pathofexile.gg/exilecon-2026-day-2">pathofexile.gg: ExileCon day 2</a>
-    <a href="https://expcarry.com/poe-2-1-0-passive-tree-crit-jewel-changes">Expcarry: crit and jewel changes</a>
-    <a href="https://kami-labs.fr/en/path-of-exile-2/builds-poe2-1-0-arbre-passif-uniques/">Kami Labs: builds and the 1.0 tree</a>
-    <p style="margin-top:14px">Fan reconstruction compiled 30 November 2026. Path of Exile 2 and its art belong to Grinding Gear Games.</p>
+    <div class="srcs">
+      <div><h3>Grinding Gear Games</h3>
+        <a href="https://www.youtube.com/watch?v=yul3Bt_irNY&t=3270s">ExileCon 2026 keynote, tree segment</a>
+        <a href="https://www.youtube.com/watch?v=bGS9DwVkZDc">KpShamino · 1.0 skill tree from ExileCon (full view)</a>
+        <a href="https://www.youtube.com/watch?v=8FKW2rKJyxA">ExileCon 2026 Day 1 livestream</a>
+        <a href="https://www.youtube.com/watch?v=8CEAhCzmXJM">ExileCon 2026 Day 2 livestream</a>
+        <a href="https://www.youtube.com/watch?v=1l_XWh5Weac">ExileCon 2026 PoE2 Q&amp;A</a>
+        <a href="https://www.youtube.com/watch?v=a99hc0uDcPY">MisoxShiru · interview with Jonathan and Mark</a>
+      </div>
+      <div><h3>Creator playtests</h3>
+        <a href="https://www.youtube.com/watch?v=QV-IcWqo4uA">cArn_ · Duelist, swords and Act 5</a>
+        <a href="https://www.youtube.com/watch?v=-Zcoqb4Li0o">Kondyss · Duelist before launch</a>
+        <a href="https://www.youtube.com/watch?v=47YFmNhOJ_0">aer0planeGaming · traps in Act 5</a>
+        <a href="https://www.youtube.com/watch?v=IdkA4ZJs3bo">P4wnyhof · Shadow</a>
+        <a href="https://www.youtube.com/watch?v=yBeJ6zpV-as">P4wnyhof · Duelist for 5 hours</a>
+        <a href="https://www.youtube.com/watch?v=NglnkxIue1M">XKOMODOTCOM · Shadow, Duelist and Act 5</a>
+        <a href="https://www.youtube.com/watch?v=3ZkSOgvr2bs">Palsteron · playing Shadow</a>
+        <a href="https://www.youtube.com/watch?v=Ue-u50j9v7E">FunkehChicken · totem changes</a>
+        <a href="https://www.youtube.com/watch?v=p2d2yBwFbFY">FunkehChicken · Infernalist changes</a>
+      </div>
+      <div><h3>Analysis and community</h3>
+        <a href="https://imgur.com/a/spliced-tree-with-all-of-jewel-sockets-highlighted-GmwfVIa">Spliced tree with all jewel sockets</a>
+        <a href="https://www.youtube.com/watch?v=3pV-x0E1v7o">Dreamcore · new passive tree and Weapon Master</a>
+        <a href="https://www.youtube.com/watch?v=_6jYdfol8Pg">Phalanx · hidden 1.0 changes</a>
+        <a href="https://outputlag.com/news/path-of-exile-2-1-0-rebuilds-the-passive-tree-with-around-60-jewel-sockets-and-reworks-support-gems/">Outputlag · tree rebuild</a>
+        <a href="https://pathofexile.gg/exilecon-2026-day-2">pathofexile.gg · ExileCon day 2</a>
+        <a href="https://expcarry.com/poe-2-1-0-passive-tree-crit-jewel-changes">Expcarry · crit and jewel changes</a>
+        <a href="https://kami-labs.fr/en/path-of-exile-2/builds-poe2-1-0-arbre-passif-uniques/">Kami Labs · builds and the 1.0 tree</a>
+      </div>
+    </div>
+    <div class="fine"><span>Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games.</span><span>Path of Exile 2 and its art belong to Grinding Gear Games.</span></div>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Frame viewer"><img id="lbimg" alt=""><p id="lbcap"></p><button class="btn" id="lbx">Close</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Frame viewer"><img id="lbimg" alt=""><p id="lbcap"></p><button class="tb" id="lbx">Close</button></div>
 
 <script src="nodes.js"></script>
 <script>
@@ -351,18 +453,26 @@ const gal=[
 
 const link=(t,v='key')=>{const [id,label]=VID[v];return `<a href="https://www.youtube.com/watch?v=${id}&t=${t}s">${esc(label)} ${ts(t)}</a>`};
 const isMap=n=>!!n.pos&&n.g;
-const tipHTML=(n,thumb)=>`<article class="tip" data-id="${esc(n.id)}">${thumb&&n.img?`<button class="thumb${n.img.startsWith('n/')?' crop':''}" data-img="${esc(n.img)}" data-cap="${esc(n.name)}"><img loading="lazy" src="img/${esc(n.img)}.jpg" alt="Frame showing ${esc(n.name)}"></button>`:''}<h3>${esc(n.name)}<span class="k">${esc(n.kind)}</span></h3><div class="b">${(n.lines||[]).map(l=>`<p class="mod">${esc(l)}</p>`).join('')}${(n.opts||[]).map((o,i)=>`<p class="opt"><span class="meta">Option ${i+1}</span><br>${o.map(l=>`<span class="mod">${esc(l)}</span>`).join('<br>')}</p>`).join('')}${n.flav?`<p class="flav">${esc(n.flav)}</p>`:''}${n.note?`<p>${esc(n.note)}</p>`:''}<p class="meta">${isMap(n)?(thumb?`<button class="flyto" data-fly="${esc(n.id)}">Show on map</button> · `:'<span class="tag y">On the map</span>'):(n.g==='knight'?'<span class="tag">Ascendancy</span>':(n.lines&&n.lines.length?'<span class="tag n">Location not identified</span>':''))}${link(n.t,n.v)}</p></div></article>`;
+const KIND=k=>/keystone/i.test(k)?'ks':/notable/i.test(k)?'nt':'';
+const tipHTML=(n,thumb)=>{const status=isMap(n)?(thumb?`<button class="flyto" data-fly="${esc(n.id)}">Show on map →</button>`:'<span class="st y"><i></i>Pinned</span>'):(n.g==='knight'?'<span class="st"><i></i>Ascendancy</span>':(n.lines&&n.lines.length?'<span class="st n"><i></i>Not located</span>':''));
+ return `<article class="tip" data-id="${esc(n.id)}">${thumb&&n.img?`<button class="thumb${n.img.startsWith('n/')?' crop':''}" data-img="${esc(n.img)}" data-cap="${esc(n.name)}" aria-label="Enlarge frame of ${esc(n.name)}"><img loading="lazy" src="img/${esc(n.img)}.jpg" alt=""></button>`:''}<div class="th"><h3>${esc(n.name)}</h3><span class="badge ${KIND(n.kind)}">${esc(n.kind)}</span></div><div class="b">${(n.lines||[]).map(l=>`<p class="mod">${esc(l)}</p>`).join('')}${(n.opts||[]).map((o,i)=>`<p class="opt"><span class="ol">Option ${i+1}</span><br>${o.map(l=>`<span class="mod">${esc(l)}</span>`).join('<br>')}</p>`).join('')}${n.flav?`<p class="flav">${esc(n.flav)}</p>`:''}${n.note?`<p class="note">${esc(n.note)}</p>`:''}</div><footer class="tf">${status}${n.t!=null?link(n.t,n.v):''}</footer></article>`};
 for(const g of ['tree','key','knight'])document.getElementById('nodes-'+g).innerHTML=nodes.filter(n=>n.g===g).map(n=>tipHTML(n,true)).join('');
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let shown=0;
- for(const g of ['tree','key','knight']){let c=0;document.querySelectorAll('#nodes-'+g+' .tip').forEach(el=>{const n=nodes.find(m=>m.id===el.dataset.id);const hit=!v||(n.name+' '+(n.lines||[]).join(' ')+' '+(n.opts||[]).flat().join(' ')).toLowerCase().includes(v);el.hidden=!hit;if(hit)c++});document.getElementById('g-'+g).hidden=!c;shown+=c}
- document.getElementById('none').hidden=!!shown});
+const q=document.getElementById('q');let grp='all';
+const CH=[['all','All'],['tree','Playtests'],['key','Keynote'],['knight','Ascendancies'],['pinned','Pinned']];
+const cnt=k=>k==='all'?nodes.length:k==='pinned'?nodes.filter(isMap).length:nodes.filter(n=>n.g===k).length;
+const chips=document.getElementById('chips');
+chips.innerHTML=CH.map(([k,l])=>`<button class="chip" data-g="${k}" aria-pressed="${k==='all'}">${l}<small>${cnt(k)}</small></button>`).join('');
+const filt=()=>{const v=q.value.trim().toLowerCase();let shown=0;
+ for(const g of ['tree','key','knight']){let c=0;document.querySelectorAll('#nodes-'+g+' .tip').forEach(el=>{const n=nodes.find(m=>m.id===el.dataset.id);const okG=grp==='all'||(grp==='pinned'?isMap(n):n.g===grp);const hit=okG&&(!v||(n.name+' '+(n.lines||[]).join(' ')+' '+(n.opts||[]).flat().join(' ')).toLowerCase().includes(v));el.hidden=!hit;if(hit)c++});document.getElementById('g-'+g).hidden=!c;shown+=c}
+ document.getElementById('none').hidden=!!shown};
+q.addEventListener('input',filt);
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;grp=b.dataset.g;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));filt()});
 
 const srcCell=r=>r[2]==='k'?link(r[3]):r[2]==='p'?`<a href="https://www.youtube.com/watch?v=3ZkSOgvr2bs&t=${r[3]}s">Palsteron ${ts(r[3])}</a>`:r[2]==='i'?`<a href="${INT}${r[3]}s">interview ${ts(r[3])}</a>`:r[2]==='v'?`<a href="https://www.youtube.com/watch?v=${r[3]}">creator video</a>`:r[2]==='m'?'Pins on this map':`<a href="${r[3]}">pathofexile.gg</a>`;
-document.querySelector('#rules tbody').innerHTML=rules.map(r=>`<tr><td data-l="Change">${esc(r[0])}</td><td data-l="Status"><span class="tag ${r[1].startsWith('Said')||r[1].startsWith('Seen')?'y':''}">${esc(r[1])}</span></td><td data-l="Source">${srcCell(r)}</td></tr>`).join('');
+document.querySelector('#rules tbody').innerHTML=rules.map(r=>`<tr><td data-l="Change">${esc(r[0])}</td><td data-l="Evidence"><span class="tag ${r[1].startsWith('Said')||r[1].startsWith('Seen')?'y':/interview|answer|talk/i.test(r[1])?'d':/report/i.test(r[1])?'p':''}"><i></i>${esc(r[1])}</span></td><td data-l="Source">${srcCell(r)}</td></tr>`).join('');
 
 const galEl=document.getElementById('gal');
-galEl.innerHTML=gal.map(g=>`<figure><button class="thumb" data-img="${g[0]}" data-cap="${esc(g[2])}"><img loading="lazy" src="img/${g[0]}.jpg" alt="${esc(g[2])}"></button><figcaption>${esc(g[2])}. ${link(g[1],g[3]||'key')}</figcaption></figure>`).join('');
+galEl.innerHTML=gal.map(g=>`<figure><button class="thumb" data-img="${g[0]}" data-cap="${esc(g[2])}" aria-label="Enlarge: ${esc(g[2])}"><img loading="lazy" src="img/${g[0]}.jpg" alt=""></button><figcaption>${esc(g[2])}<br>${link(g[1],g[3]||'key')}</figcaption></figure>`).join('');
 const step=d=>galEl.scrollBy({left:d*galEl.clientWidth*.8,behavior:'smooth'});
 document.getElementById('gprev').onclick=()=>step(-1);
 document.getElementById('gnext').onclick=()=>step(1);
@@ -390,7 +500,7 @@ const pb=document.getElementById('pins');
 pb.onclick=()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.setAttribute('aria-pressed',on);st.querySelectorAll('.pin').forEach(p=>p.hidden=!on)};
 vw.addEventListener('wheel',e=>{e.preventDefault();const r=vw.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const pts=new Map();let last=null,moved=0;
-vw.addEventListener('pointerdown',e=>{if(e.target.closest('.tools'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0});
+vw.addEventListener('pointerdown',e=>{if(e.target.closest('.hint'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0});
 vw.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const r=vw.getBoundingClientRect();
  if(moved>4&&!vw.hasPointerCapture(e.pointerId)){vw.setPointerCapture(e.pointerId);vw.classList.add('drag')}
  if(pts.size===2){const [a,b]=[...pts.values()];const d0=Math.hypot(a[0]-b[0],a[1]-b[1]);pts.set(e.pointerId,[e.clientX,e.clientY]);const [c,d]=[...pts.values()];const d1=Math.hypot(c[0]-d[0],c[1]-d[1]);if(d0>0)zoomAt(d1/d0,(c[0]+d[0])/2-r.left,(c[1]+d[1])/2-r.top);moved+=5;return}
@@ -411,7 +521,7 @@ const TNAME={s:'Small passive',n:'Notable',k:'Large node, likely keystone',j:'Je
 const showNode=i=>{const q=NN[i];const sel=document.getElementById('sel');sel.setAttribute('cx',q[0]);sel.setAttribute('cy',q[1]);sel.setAttribute('r',q[2]==='k'?44:q[2]==='n'?32:24);
  st.querySelectorAll('.pin').forEach(el=>el.classList.remove('on'));
  const k=byIx[i];if(k){card.innerHTML=tipHTML({...k},false);return}
- card.innerHTML=`<article class="tip"><h3>${TNAME[q[2]]} #${i+1}<span class="k">${clock(q[0],q[1])}</span></h3><div class="b"><p>${q[2]==='j'?'Socket position from the community stitch of the whole tree.':'Its text has not been shown in any footage yet. Position and size come from the ExileCon overview.'}</p><p class="meta">Size class is estimated from how large the node looks.</p></div></article>`};
+ card.innerHTML=`<article class="tip"><div class="th"><h3>${TNAME[q[2]]} #${i+1}</h3><span class="badge ${q[2]==='k'?'ks':q[2]==='n'?'nt':''}">${q[2]==='j'?'Socket':'Unrevealed'}</span></div><div class="b"><p class="note">${clock(q[0],q[1])}</p><p class="note">${q[2]==='j'?'Socket position from the community stitch of the whole tree.':'Its text has not been shown in any footage yet. Position and size come from the ExileCon overview.'}</p></div><footer class="tf"><span>Size class is estimated from the node's size.</span></footer></article>`};
 st.addEventListener('click',e=>{if(e.target.closest('.pin')||moved>6)return;const r=st.getBoundingClientRect();const mx=(e.clientX-r.left)/s,my=(e.clientY-r.top)/s;let bi=-1,bd=1e9;for(let i=0;i<NN.length;i++){const d=(NN[i][0]-mx)**2+(NN[i][1]-my)**2;if(d<bd){bd=d;bi=i}}if(bi>=0&&bd<60*60)showNode(bi)});
 document.getElementById('fNodes').textContent=NN.length.toLocaleString();
 st.insertAdjacentHTML('beforeend',SOCKS.map((p,i)=>`<span class="sk" style="left:${p[0]}px;top:${p[1]}px" title="Jewel socket ${i+1}"></span>`).join(''));
@@ -421,7 +531,7 @@ document.getElementById('fS').textContent=SOCKS.length;
 st.insertAdjacentHTML('beforeend',pins.map(p=>`<button class="pin ${p.cls}${p.kind==='Keystone'?' key':''}" data-id="${esc(p.id)}" style="left:${p.pos[0]}px;top:${p.pos[1]}px" aria-label="${esc(p.name)}" title="${esc(p.name)}"><i></i></button>`).join(''));
 const centreOn=(p,ns)=>{const r=vw.getBoundingClientRect();x=r.width/2-p.pos[0]*ns;y=r.height/2-p.pos[1]*ns;s=ns;apply()};
 st.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b||moved>6)return;const p=pins.find(q=>q.id===b.dataset.id);show(p);if(s<.35)centreOn(p,.5)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();vw.scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
 st.addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(pins.find(q=>q.id===b.dataset.id))}});
 const ro=new ResizeObserver(fit);ro.observe(vw);
 fit();show(places[1]);
