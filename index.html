@@ -25,7 +25,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(30px,4vw,44px);font-weight:700}
 h2{font-size:clamp(22px,2.4vw,28px);font-weight:700}
 h3{font-size:16px;font-weight:600}
-.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 max(3vw,16px)}
 section{padding:56px 0}
 .eyebrow{font-size:13px;font-weight:600;color:var(--gold)}
 .sub{color:var(--mute);max-width:70ch;margin:8px 0 0}
@@ -57,7 +57,7 @@ section{padding:56px 0}
 .stat b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute)}
 /* map app */
-.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--s1)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--s1)}
 .bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--s2)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .tb{font:500 13px Inter,sans-serif;height:36px;min-width:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--s1);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -65,9 +65,9 @@ section{padding:56px 0}
 .tb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tb[aria-pressed=true]{background:rgba(214,168,79,.12);border-color:rgba(214,168,79,.55);color:var(--ink)}
 .tb .sw{width:10px;height:10px;border-radius:50%;border:2px solid}
-.viewer{position:relative;height:min(74vh,800px);min-height:440px;background:#07080b;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.viewer{position:relative;height:calc(100vh - 150px);min-height:520px;max-height:1100px;background:#07080b;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
 .viewer.drag{cursor:grabbing}
-.stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
 .stage img{display:block;width:100%;height:100%;pointer-events:none}
 .hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:var(--ink2);background:rgba(12,14,18,.82);border:1px solid var(--line);padding:5px 10px;border-radius:7px;pointer-events:none}
 .pin{position:absolute;width:0;height:0;border:0;padding:0;background:none;cursor:pointer}
@@ -83,7 +83,7 @@ section{padding:56px 0}
 #sel{fill:none;stroke:#fff;stroke-width:3;opacity:1}
 .sk{position:absolute;width:0;height:0;pointer-events:none}
 .sk::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:5px solid #ff5a4f;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,90,79,.55);transform:scale(clamp(.6,calc(var(--inv) * .22),3))}
-.side{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:min(74vh,800px);min-height:440px}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 150px);min-height:520px}
 .side .lab{font-size:12px;font-weight:600;color:var(--mute);padding:14px 16px 8px}
 .card{padding:0 12px 12px;overflow:auto;flex:1}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0;padding:12px 16px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -179,7 +179,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4" fill="#1a1408"/><circle cx="8" cy="2.4" r="1.4" fill="#1a1408"/><circle cx="13" cy="10.8" r="1.4" fill="#1a1408"/><circle cx="3" cy="10.8" r="1.4" fill="#1a1408"/><path d="M8 3.8V5.6M11.8 10.1 10.1 9.1M4.2 10.1 5.9 9.1" stroke="#1a1408" stroke-width="1.2"/></svg></span>PoE2 Tree 1.0</a>
-    <div class="links"><a href="#map">Map</a><a href="#nodes">Nodes</a><a href="#changes">Changes</a><a href="#footage">Footage</a><a href="#method">Method</a><a href="#sources">Sources</a></div>
+    <div class="links"><a href="#tree">Map</a><a href="#nodes">Nodes</a><a href="#changes">Changes</a><a href="#footage">Footage</a><a href="#method">Method</a><a href="#sources">Sources</a></div>
     <div class="navr"><span class="pill hide"><span class="dot"></span>Pre-release</span><a class="gh" href="https://github.com/TheMuffinMann324/poe2-tree" aria-label="GitHub repository"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
   </div>
 </nav>
@@ -199,15 +199,15 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
   </div>
 </header>
 
-<section id="map" aria-label="Passive tree map">
+<section id="tree" aria-label="Passive tree map">
   <div class="wrap">
-    <div class="shead"><div><h2>Interactive tree</h2><p class="sub">Drag to pan, scroll or pinch to zoom. Zoom in to see every node outlined, then click any node to inspect it.</p></div></div>
+    <div class="shead"><div><h2>Interactive tree</h2><p class="sub">Drag to pan, scroll or pinch to zoom. Click any node to inspect it; turn on node outlines to see every detected node.</p></div></div>
     <div class="app">
       <div class="bar">
         <div class="seg">
           <button class="tb" id="pins" aria-pressed="true"><span class="sw" style="border-color:var(--gold)"></span>Pins</button>
           <button class="tb" id="socks" aria-pressed="true"><span class="sw" style="border-color:#ff5a4f"></span>Sockets</button>
-          <button class="tb" id="nodesB" aria-pressed="true"><span class="sw" style="border-color:#cfc6b4"></span>Node outlines</button>
+          <button class="tb" id="nodesB" aria-pressed="false"><span class="sw" style="border-color:#cfc6b4"></span>Node outlines</button>
         </div>
         <div class="seg">
           <button class="tb" id="zout" aria-label="Zoom out">&minus;</button>
@@ -489,9 +489,9 @@ const vw=document.getElementById('viewer'),st=document.getElementById('stage'),c
 st.style.width=W+'px';st.style.height=H+'px';
 const big=new Image();big.onload=()=>{map.src=big.src};big.src='img/map.jpg';
 let s=1,x=0,y=0,minS=.1;
-const apply=()=>{st.style.transform=`translate(${x}px,${y}px) scale(${s})`;st.style.setProperty('--inv',(1/s).toFixed(4));st.classList.toggle('far',s<.3)};
+let rt;const apply=()=>{st.style.willChange='transform';clearTimeout(rt);rt=setTimeout(()=>{st.style.willChange='auto'},180);st.style.transform=`translate(${x}px,${y}px) scale(${s})`;st.style.setProperty('--inv',(1/s).toFixed(4));st.classList.toggle('far',s<.3)};
 const fit=()=>{const r=vw.getBoundingClientRect();s=Math.min(r.width/W,r.height/H)*.98;minS=s*.8;x=(r.width-W*s)/2;y=(r.height-H*s)/2;apply()};
-const zoomAt=(f,cx,cy)=>{const ns=Math.max(minS,Math.min(1.6,s*f));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()};
+const zoomAt=(f,cx,cy)=>{const ns=Math.max(minS,Math.min(2,s*f));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()};
 const centre=()=>{const r=vw.getBoundingClientRect();return[r.width/2,r.height/2]};
 document.getElementById('zin').onclick=()=>zoomAt(1.5,...centre());
 document.getElementById('zout').onclick=()=>zoomAt(1/1.5,...centre());
@@ -513,7 +513,7 @@ const show=p=>{st.querySelectorAll('.pin').forEach(el=>el.classList.toggle('on',
 {const TN={s:['#cfc6b4',13],n:['#e6b35a',22],k:['#ff6a3d',32],j:['#ff4d4d',0]};
  let svg='<svg class="nl" id="nl" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
  for(let i=0;i<NN.length;i++){const q=NN[i],t=TN[q[2]];if(!t[1])continue;svg+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+t[1]+'" stroke="'+(byIx[i]?'#7cf07c':t[0])+'"'+(byIx[i]?' stroke-width="3"':'')+'/>'}
- st.insertAdjacentHTML('beforeend',svg+'<circle id="sel" r="30" cx="-99" cy="-99"/></svg>')}
+ st.insertAdjacentHTML('beforeend',svg+'<circle id="sel" r="30" cx="-99" cy="-99"/></svg>');document.getElementById('nl').classList.add('off')}
 const nb=document.getElementById('nodesB');
 nb.onclick=()=>{const on=nb.getAttribute('aria-pressed')!=='true';nb.setAttribute('aria-pressed',on);document.getElementById('nl').classList.toggle('off',!on)};
 const clock=(x,y)=>{const a=Math.atan2(x-2385,-(y-2482));let h=Math.round(((a<0?a+2*Math.PI:a)/(2*Math.PI))*12);if(h===0)h=12;const r=Math.hypot(x-2385,y-2482);return h+' o’clock, '+(r<900?'inner':r<1600?'middle':'outer')+' ring'};
@@ -531,7 +531,7 @@ document.getElementById('fS').textContent=SOCKS.length;
 st.insertAdjacentHTML('beforeend',pins.map(p=>`<button class="pin ${p.cls}${p.kind==='Keystone'?' key':''}" data-id="${esc(p.id)}" style="left:${p.pos[0]}px;top:${p.pos[1]}px" aria-label="${esc(p.name)}" title="${esc(p.name)}"><i></i></button>`).join(''));
 const centreOn=(p,ns)=>{const r=vw.getBoundingClientRect();x=r.width/2-p.pos[0]*ns;y=r.height/2-p.pos[1]*ns;s=ns;apply()};
 st.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b||moved>6)return;const p=pins.find(q=>q.id===b.dataset.id);show(p);if(s<.35)centreOn(p,.5)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();document.getElementById('tree').scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
 st.addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(pins.find(q=>q.id===b.dataset.id))}});
 const ro=new ResizeObserver(fit);ro.observe(vw);
 fit();show(places[1]);
