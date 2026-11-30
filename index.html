@@ -206,7 +206,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
 
 <section id="tree" aria-label="Passive tree map">
   <div class="wrap">
-    <div class="shead"><div><h2>Interactive tree</h2><p class="sub">Drag to pan, scroll or pinch to zoom. Click a pin or a socket to see its details.</p></div></div>
+    <div class="shead"><div><h2>Interactive tree</h2><p class="sub">Drag to pan, scroll or pinch to zoom. Click a pin to see its details.</p></div></div>
     <div class="app">
       <div class="bar">
         <div class="seg">
@@ -221,7 +221,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
       </div>
       <div class="viewer" id="viewer">
         <div class="stage" id="stage"><img id="map" src="img/map_small.jpg" alt="The Path of Exile 2 1.0 passive skill tree, reconstructed from ExileCon 2026 footage"></div>
-        <div class="hint">Click a pin or socket for details</div>
+        <div class="hint">Click a pin for details</div>
       </div>
       <aside class="side" aria-label="Inspector">
         <div class="lab">Inspector</div>
@@ -523,7 +523,7 @@ const showNode=i=>{const q=NN[i];const sel=document.getElementById('sel');sel.se
  st.querySelectorAll('.pin').forEach(el=>el.classList.remove('on'));
  const k=byIx[i];if(k){card.innerHTML=tipHTML({...k},false);return}
  card.innerHTML=`<article class="tip"><div class="th"><h3>${TNAME[q[2]]} #${i+1}</h3><span class="badge ${q[2]==='k'?'ks':q[2]==='n'?'nt':''}">${q[2]==='j'?'Socket':'Unrevealed'}</span></div><div class="b"><p class="note">${clock(q[0],q[1])}</p><p class="note">${q[2]==='j'?'Socket position from the community stitch of the whole tree.':'Its text has not been shown in any footage yet. Position and size come from the ExileCon overview.'}</p></div><footer class="tf"><span>Size class is estimated from the node's size.</span></footer></article>`};
-st.addEventListener('click',e=>{if(e.target.closest('.pin')||moved>6)return;const r=st.getBoundingClientRect();const mx=(e.clientX-r.left)/s,my=(e.clientY-r.top)/s;let bi=-1,bd=1e9;for(let i=0;i<NN.length;i++){const d=(NN[i][0]-mx)**2+(NN[i][1]-my)**2;if(d<bd){bd=d;bi=i}}if(bi>=0&&bd<60*60&&(NN[bi][2]==='j'||byIx[bi]))showNode(bi)});
+
 document.getElementById('fNodes').textContent=NN.length.toLocaleString();
 st.insertAdjacentHTML('beforeend',SOCKS.map((p,i)=>`<span class="sk" style="left:${p[0]}px;top:${p[1]}px" title="Jewel socket ${i+1}"></span>`).join(''));
 const sb=document.getElementById('socks');
