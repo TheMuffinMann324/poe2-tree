@@ -226,7 +226,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
       <aside class="side" aria-label="Inspector">
         <div class="lab">Inspector</div>
         <div class="card" id="card"></div>
-        <p class="legend"><span><i style="border-color:var(--gold)"></i>Node with known text</span><span><i style="border-color:#ff5a4f;border-width:3px"></i>Jewel socket</span><span><i style="border-color:#e7e9ee;border-radius:3px;rotate:45deg"></i>Class start</span></p>
+        <p class="legend"><span><i style="border-color:var(--gold)"></i>Node with known text</span><span><i style="border-color:#ff5a4f;border-width:3px"></i>Jewel socket</span></p>
       </aside>
     </div>
   </div>
@@ -409,7 +409,7 @@ for(const n of [...nodes,...places])if(n.pos)n.pos=[n.pos[0],n.pos[1]+460];
 const ND=(window.NODES||{nodes:[],snap:{}});const NN=ND.nodes;
 for(const n of nodes){const sn=ND.snap[n.id];if(sn){const q=NN[sn[0]];n.pos=[q[0],q[1]];n.nodeIx=sn[0]}}
 const SOCKS=[[2664,172],[2104,202],[2383,255],[3252,397],[2057,735],[2652,776],[3627,883],[3118,922],[1882,1152],[778,1170],[4121,1188],[2192,1231],[1322,1244],[2688,1264],[3638,1289],[943,1404],[462,1440],[4467,1485],[3229,1573],[1504,1635],[323,1733],[3849,1809],[3148,1869],[4329,1961],[666,1991],[1169,2086],[319,2198],[3610,2279],[4238,2298],[756,2394],[1361,2701],[3416,2801],[1189,2885],[3587,2923],[4626,2964],[4073,3014],[712,3017],[3428,3185],[3152,3237],[443,3364],[1621,3366],[4584,3398],[1015,3506],[393,3566],[2009,3573],[2673,3639],[4189,3707],[695,3751],[3558,3841],[1371,3850],[2745,3853],[1028,4171],[3760,4189],[1681,4199],[2721,4237],[2197,4241],[3248,4489],[2806,4647],[1720,4783],[2382,4824]];
-const pins=[...places,...nodes.filter(n=>n.pos&&n.g!=='knight').map(n=>({...n,cls:''}))];
+const pins=[...places.filter(p=>p.cls!=='start'),...nodes.filter(n=>n.pos&&n.g!=='knight').map(n=>({...n,cls:''}))];
 const byIx={};for(const n of nodes)if(n.nodeIx!=null)byIx[n.nodeIx]=n;
 document.getElementById('fN').textContent=nodes.filter(n=>n.lines.length||n.opts).length;
 document.getElementById('fP').textContent=nodes.filter(n=>n.pos).length;
@@ -535,7 +535,7 @@ st.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b||moved>6)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();document.getElementById('tree').scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
 st.addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(pins.find(q=>q.id===b.dataset.id))}});
 const ro=new ResizeObserver(fit);ro.observe(vw);
-fit();show(places[1]);
+fit();card.innerHTML='<p class="note" style="padding:4px 4px 0">Click a pin on the map to see the node’s details here.</p>';
 }
 </script>
 </body>
