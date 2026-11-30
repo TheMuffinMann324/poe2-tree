@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 1.0 Passive Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference for players, dense and exact, a game's own night world
+   IDEA the in-game Passive Skills screen: brass lines on black, tooltip boxes with blue mod text
+   PICTURE the reconstructed 1.0 tree itself, pannable and zoomable, with pins on what was identified
+   COLOUR near-black ground, brass #c9a25e lines, magic-mod blue #9a9aff, ember #e2683c for keystones
+   TYPE Alegreya SC (close to the game's small-caps lettering) + Alegreya Sans
+   LAYOUT title strip, map full width under it with a pin card; then nodes, rules, footage, method */
+:root{color-scheme:dark;--bg:#090b10;--panel:#11141b;--panel2:#161a23;--line:#2b3040;--brass:#c9a25e;--brass2:#8c7040;--ink:#e8e3d8;--mute:#a19b8e;--mod:#9a9aff;--ember:#e2683c;--good:#7cc47c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brass)}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);color:var(--brass)}
+h2{font-size:clamp(26px,3vw,34px);color:var(--brass);margin-bottom:6px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;padding-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
+.figs b{display:block;font:700 clamp(26px,3vw,34px)/1 "Alegreya SC",serif;color:var(--ink);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.viewer{position:relative;height:min(78vh,860px);min-height:420px;background:#05060a;border-block:1px solid var(--line);overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.viewer.drag{cursor:grabbing}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.stage img{display:block;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;width:0;height:0;border:0;padding:0;background:none;cursor:pointer}
+.pin i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid var(--brass);background:rgba(9,11,16,.35);box-shadow:0 0 0 2px #000;transform:scale(var(--inv));transition:border-color .15s}
+.pin.start i{border-radius:6px;rotate:45deg;border-color:#e8e3d8}
+.pin.key i{border-color:var(--ember)}
+.pin.sock i{border-color:#7fb4ff}
+.nl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.nl circle{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.75}
+.nl.off circle:not(#sel),.far .nl circle:not(#sel){display:none}
+#sel{fill:none;stroke:#fff;stroke-width:3;opacity:1}
+.sk{position:absolute;width:0;height:0;pointer-events:none}
+.sk::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:5px solid #ff4d4d;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,77,77,.6);transform:scale(clamp(.6,calc(var(--inv) * .22),3))}
+.pin:hover i,.pin.on i{border-color:#fff;background:rgba(255,255,255,.18)}
+.pin:focus-visible i{outline:3px solid #fff;outline-offset:3px}
+.tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.tools button,.btn{font:500 15px "Alegreya Sans",sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:6px;border:1px solid var(--brass2);background:rgba(17,20,27,.92);color:var(--ink);cursor:pointer}
+.tools button:hover,.btn:hover{border-color:var(--brass)}
+.tools button:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mapwrap{position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:10px max(4vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid}
+.card{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));z-index:2}
+.tip{background:rgba(6,7,10,.96);border:1px solid #6b5a3a;border-radius:4px;overflow:hidden}
+.tip h3{font-size:20px;text-align:center;padding:9px 12px;background:linear-gradient(#1d1a14,#0f0d0a);border-bottom:1px solid #6b5a3a;color:#efe6d0}
+.tip .k{display:block;font:500 13px "Alegreya Sans",sans-serif;color:var(--mute);margin-top:2px;letter-spacing:0}
+.tip .b{padding:10px 14px 12px}
+.tip p{margin:0 0 4px}
+.mod{color:var(--mod)}
+.flav{color:#b9864d;font-style:italic;margin-top:8px!important}
+.meta{font-size:14px;color:var(--mute);margin-top:8px!important}
+.hint{position:absolute;left:50%;top:12px;translate:-50% 0;font-size:14px;color:var(--mute);background:rgba(9,11,16,.85);padding:4px 10px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:18px}
+.nodes .tip{display:flex;flex-direction:column}
+.nodes .b{flex:1}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0;padding:0;cursor:zoom-in;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.crop{aspect-ratio:auto;max-height:150px;overflow:hidden}
+.thumb.crop img{height:auto;object-fit:contain;object-position:left top}
+.grp{font-size:24px;color:var(--ink);margin:30px 0 0}
+.find{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.find input{font:16px "Alegreya Sans",sans-serif;min-height:44px;width:min(260px,60vw);padding:0 12px;border-radius:6px;border:1px solid var(--brass2);background:var(--panel);color:var(--ink)}
+.find input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.empty{color:var(--mute);margin-top:16px}
+.flyto{background:none;border:0;padding:0;color:var(--good);font:inherit;cursor:pointer;text-decoration:underline}
+.opt{border-left:2px solid #6b5a3a;padding-left:8px;margin:4px 0 6px!important}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mute);margin-right:6px;white-space:nowrap}
+.tag.y{border-color:#4f7d4f;color:var(--good)}
+.tag.n{border-color:#7d5a3a;color:#d9a36a}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:700 15px "Alegreya Sans",sans-serif;color:var(--mute)}
+td:first-child{width:52%}
+.alt{background:var(--panel)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:16px}
+.gal figure{flex:0 0 min(78vw,420px);scroll-snap-align:start;margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gal figcaption{padding:8px 12px 12px;font-size:15px}
+.gal figcaption a{white-space:nowrap}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;margin-top:12px}
+.cols ul{margin:8px 0 0;padding-left:20px}
+.cols li{margin-bottom:6px}
+.src a{display:inline-block;margin:0 14px 6px 0}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px;z-index:9}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:82vh;border:1px solid var(--line)}
+.lb p{margin:0;color:var(--ink);text-align:center}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(3,auto)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.viewer{height:62vh;min-height:360px}.card{position:static;width:auto;margin:0 16px}.hint{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;width:auto!important}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.stage{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>PoE2 1.0 Passive Tree</h1>
+      <p class="lede">The rebuilt tree as far as the public footage shows it: the full ExileCon overview, sharpened with the keynote pans and 87 frames from creators' playtest videos, plus every node whose text has been on screen. Patch notes are not out yet; GGG said they come about a week before the 11 December launch.</p>
+    </div>
+    <div class="figs" aria-label="Key figures">
+      <div><b id="fNodes">4,134</b><span>nodes located on the map</span></div>
+      <div><b id="fS">60</b><span>jewel sockets mapped, was 18</span></div>
+      <div><b id="fN">41</b><span>nodes with text shown</span></div>
+      <div><b id="fP">24</b><span>of them pinned on the map</span></div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="Passive tree map" class="mapwrap">
+  <p class="legend"><span><i style="border-color:#cfc6b4"></i>Small passive</span><span><i style="border-color:#e6b35a"></i>Notable</span><span><i style="border-color:#ff6a3d"></i>Large, likely keystone</span><span><i style="border-color:#ff4d4d;border-width:3px"></i>Jewel socket</span><span><i style="border-color:#7cf07c"></i>Text known</span></p>
+  <div class="viewer" id="viewer">
+    <div class="stage" id="stage"><img id="map" src="img/map_small.jpg" alt="The Path of Exile 2 1.0 passive skill tree, reconstructed from ExileCon 2026 footage"></div>
+    <div class="hint">Drag to pan, scroll or pinch to zoom. Zoom in to see every node outlined; click one for its details</div>
+    <div class="tools">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">&minus;</button>
+      <button id="fit">Fit</button>
+      <button id="pins" aria-pressed="true">Pins</button>
+      <button id="socks" aria-pressed="true">Sockets</button>
+      <button id="nodesB" aria-pressed="true">Nodes</button>
+    </div>
+  </div>
+  <div class="card" id="card"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="row"><h2>Every node shown so far</h2><label class="find"><span>Search nodes</span><input id="q" type="search" placeholder="poison, trap, glory…" autocomplete="off"></label></div>
+    <p class="lede">Text copied exactly from the tooltips on screen, with a link to the moment it appears. "On the map" nodes have a pin; pick one to fly there.</p>
+    <p class="empty" id="none" hidden>No node matches that search.</p>
+    <h3 class="grp" id="g-tree">Main tree, from the creator playtests</h3>
+    <div class="nodes" id="nodes-tree"></div>
+    <h3 class="grp" id="g-key">Main tree, from the ExileCon keynote</h3>
+    <div class="nodes" id="nodes-key"></div>
+    <h3 class="grp" id="g-knight">Ascendancies (Knight and Infernalist)</h3>
+    <div class="nodes" id="nodes-knight"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What changes in how the tree works</h2>
+    <p class="lede">Each line says where it came from. Stage and on-screen items are firm; interview remarks are what developers said, not final patch text.</p>
+    <div class="scroll"><table class="stack" id="rules"><thead><tr><th>Change</th><th>Status</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="row"><h2>Footage</h2><div><button class="btn" id="gprev" aria-label="Previous frames">&larr;</button> <button class="btn" id="gnext" aria-label="Next frames">&rarr;</button></div></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Frames from the keynote and playtests"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap cols">
+    <div>
+      <h2>How the map was made</h2>
+      <ul>
+        <li>The base is the one-minute ExileCon clip of the whole tree. It was averaged over 842 frames to strip compression noise, then upscaled four times.</li>
+        <li>The keynote's two slow pans (56:00 and 56:20) were cut into frames with ffmpeg and stitched by phase correlation. A median blend removed the moving cursor.</li>
+        <li>Those pans and the Shadow close-up were aligned onto the base with SIFT feature matching (250 to 550 matching points each, no rotation) and tone-matched.</li>
+        <li>22 creator videos were scanned a frame a second for the Passive Skills banner. 496 tree frames from five playtests were aligned the same way and 87 were kept. Each pixel takes the median of the frames that cover it, so a tooltip or cursor seen once drops out. Tooltip text, webcams and HUD were masked first.</li>
+        <li>The jewel sockets come from a community stitch of the whole tree with every socket circled. The 60 circles were found automatically, then the stitch was aligned to the map (over 8,000 matching points), which also filled in the top edge of the tree. One circled socket lands 5 px from the socket shown in the keynote pan.</li>
+        <li>Every node was found with a multi-scale blob detector on the clean ExileCon overview and sorted by size: 3,460 small passives, 568 notables, 45 large nodes (likely keystones), plus the 60 sockets. Click any of them on the map.</li>
+        <li>Each tooltip's node was found from the cursor tip, placed by aligning the frame, then checked by eye: the frame and the map are shown side by side with every node numbered, and the pin goes on the node whose cluster shape matches.</li>
+        <li>Every playtest frame is checked patch by patch against the overview. Patches that disagree fall back to the overview, so nothing sharp contradicts it.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Limits</h2>
+      <ul>
+        <li>Roughly half the tree is sharp (centre, right, bottom and lower left). The upper left and top are only as sharp as a 1080p overview.</li>
+        <li>Lit paths come from several different characters, so they do not form one build.</li>
+        <li>The keynote's close-up shots were an earlier build in places: one shows no socket where the overview, two playtests and the community stitch all have one. P4wnyhof's Shadow footage also sits slightly off the overview in places (about 30 px near the hazard triangle), so its nodes were matched by cluster shape and pinned to the overview's node.</li>
+        <li>Node detection misses a few nodes beside big glowing ones, and size classes are estimates. Node text is only known where footage showed a tooltip.</li>
+        <li>Listed but not pinned: Excruciation, Withering Disintegration, the four keynote gameplay notables and four close-ups from P4wnyhof's Duelist video.</li>
+        <li>Searing Heat and Escalating Toxins were partly hidden on screen; the missing words are marked with an ellipsis.</li>
+        <li>This is a pre-release build. Numbers and layout can still change before 11 December.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap src">
+    <h2>Sources</h2>
+    <a href="https://www.youtube.com/watch?v=yul3Bt_irNY&t=3270s">ExileCon 2026 keynote, tree segment</a>
+    <a href="https://www.youtube.com/watch?v=bGS9DwVkZDc">1.0 skill tree from ExileCon (full view)</a>
+    <a href="https://www.youtube.com/watch?v=a99hc0uDcPY">Behind the scenes interview with Jonathan and Mark</a>
+    <a href="https://www.youtube.com/watch?v=1l_XWh5Weac">ExileCon 2026 PoE2 Q&amp;A</a>
+    <a href="https://www.youtube.com/watch?v=3pV-x0E1v7o">The new passive tree and Weapon Master</a>
+    <a href="https://www.youtube.com/watch?v=_6jYdfol8Pg">Hidden 1.0 changes</a>
+    <a href="https://www.youtube.com/watch?v=QV-IcWqo4uA">cArn_: Duelist, swords and Act 5</a>
+    <a href="https://www.youtube.com/watch?v=-Zcoqb4Li0o">Kondyss: Duelist before launch</a>
+    <a href="https://www.youtube.com/watch?v=47YFmNhOJ_0">aer0planeGaming: traps in Act 5</a>
+    <a href="https://www.youtube.com/watch?v=IdkA4ZJs3bo">P4wnyhof: Shadow</a>
+    <a href="https://www.youtube.com/watch?v=yBeJ6zpV-as">P4wnyhof: Duelist for 5 hours</a>
+    <a href="https://www.youtube.com/watch?v=NglnkxIue1M">XKOMODOTCOM: Shadow, Duelist and Act 5</a>
+    <a href="https://www.youtube.com/watch?v=3ZkSOgvr2bs">Palsteron: playing Shadow</a>
+    <a href="https://www.youtube.com/watch?v=8FKW2rKJyxA">ExileCon 2026 Day 1 livestream (hands-on demos)</a>
+    <a href="https://www.youtube.com/watch?v=8CEAhCzmXJM">ExileCon 2026 Day 2 livestream</a>
+    <a href="https://www.youtube.com/watch?v=Ue-u50j9v7E">FunkehChicken: totem changes in the playtest demos</a>
+    <a href="https://www.youtube.com/watch?v=p2d2yBwFbFY">FunkehChicken: Infernalist changes</a>
+    <a href="https://imgur.com/a/spliced-tree-with-all-of-jewel-sockets-highlighted-GmwfVIa">Spliced tree with all jewel sockets highlighted (imgur)</a>
+    <a href="https://outputlag.com/news/path-of-exile-2-1-0-rebuilds-the-passive-tree-with-around-60-jewel-sockets-and-reworks-support-gems/">Outputlag: tree rebuild</a>
+    <a href="https://pathofexile.gg/exilecon-2026-day-2">pathofexile.gg: ExileCon day 2</a>
+    <a href="https://expcarry.com/poe-2-1-0-passive-tree-crit-jewel-changes">Expcarry: crit and jewel changes</a>
+    <a href="https://kami-labs.fr/en/path-of-exile-2/builds-poe2-1-0-arbre-passif-uniques/">Kami Labs: builds and the 1.0 tree</a>
+    <p style="margin-top:14px">Fan reconstruction compiled 30 November 2026. Path of Exile 2 and its art belong to Grinding Gear Games.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Frame viewer"><img id="lbimg" alt=""><p id="lbcap"></p><button class="btn" id="lbx">Close</button></div>
+
+<script src="nodes.js"></script>
+<script>
+{
+const KEY='https://www.youtube.com/watch?v=yul3Bt_irNY&t=';
+const INT='https://www.youtube.com/watch?v=a99hc0uDcPY&t=';
+const W=4880,H=5000;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ts=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+
+const VID={key:['yul3Bt_irNY','keynote'],carn:['QV-IcWqo4uA','cArn_'],kon:['-Zcoqb4Li0o','Kondyss'],aer:['47YFmNhOJ_0','aer0planeGaming'],pws:['IdkA4ZJs3bo','P4wnyhof Shadow'],pwd:['yBeJ6zpV-as','P4wnyhof Duelist'],xko:['NglnkxIue1M','XKOMODOTCOM'],funk:['Ue-u50j9v7E','FunkehChicken'],funkI:['p2d2yBwFbFY','FunkehChicken'],ls1:['8FKW2rKJyxA','ExileCon Day 1 stream']};
+const nodes=[
+ {id:'thrill',g:'key',name:'Thrill of the Hunt',kind:'Notable',lines:['Recover 3% of maximum Life on Killing a Bleeding Enemy','Gain 3 Rage when you kill a Bleeding Enemy'],v:'key',t:3300,img:'thrill'},
+ {id:'practised',g:'key',name:'Practised Hunter',kind:'Notable',lines:['30% increased Damage if you\'ve killed a Bleeding Enemy Recently'],v:'key',t:3302,img:'practised'},
+ {id:'excruciation',g:'key',name:'Excruciation',kind:'Notable',lines:['30% increased Damage with Hits against Pinned Enemies','Impales inflicted on targets Pinned by you have 50% increased Magnitude'],v:'key',t:3296,img:'excruciation'},
+ {id:'withering',g:'key',name:'Withering Disintegration',kind:'Keystone',lines:['Withered you inflict also increases Chaos Hit Damage Taken','You deal no Damage over Time'],flav:'Chaos will unmake the world, piece by piece.',v:'key',t:3306,img:'withering'},
+ {id:'tawhoa',g:'key',name:'Tawhoa\'s Overgrowth',kind:'Shown in gameplay',lines:['Your Melee Totems can be Overgrown','Skills used by Overgrown Totems have:','· Fissures Branch an additional time','· Strikes deal Splash Damage','· Slams have 20% chance to cause an additional Aftershock'],v:'key',t:3312,img:'tawhoa'},
+ {id:'cataclysm',g:'key',name:'Cataclysm',kind:'Notable',lines:['Your Molten Fissures Aftershock every 4 seconds'],v:'key',t:3318,img:'cataclysm'},
+ {id:'spring',g:'key',name:'Spring Forest',kind:'Notable',lines:['Mana Flasks gain 0.25 charges per Second','Overgrow allied Plants in your Presence when you use a Flask'],v:'key',t:3324,img:'spring'},
+ {id:'shattering',g:'key',name:'Shattering Claws',kind:'Notable',lines:['Ice Fragments have a 20% chance to Detonate a second time'],v:'key',t:3331,img:'shattering'},
+ {id:'darkness',g:'key',name:'Darkness',kind:'Keystone, named only',lines:[],note:'The Acolyte of Chayula\'s old Darkness mechanic moves into a keystone on the main tree. Its text has not been shown.',v:'key',t:3645},
+ {id:'saqawal_hide',g:'tree',name:'Saqawal\'s Hide',kind:'Passive',lines:['+5% to Lightning Resistance','25% increased Armour and Evasion Rating'],v:'carn',t:164,img:'n/saqawal_hide'},
+ {id:'saqawal_talon',g:'tree',name:'Saqawal\'s Talon',kind:'Passive',lines:['+5% to Cold Resistance','25% increased Armour and Evasion Rating'],v:'carn',t:165,img:'n/saqawal_talon'},
+ {id:'heavy_weaponry',g:'tree',name:'Heavy Weaponry',kind:'Passive',lines:['15% increased Melee Damage','15% increased Stun Buildup with Melee Damage','+15 to Strength'],v:'carn',t:167,img:'n/heavy_weaponry'},
+ {id:'defiance',g:'tree',name:'Defiance',kind:'Passive',lines:['20% increased Armour and Evasion Rating','80% increased Armour and Evasion Rating when on Low Life'],v:'carn',t:170,img:'n/defiance'},
+ {id:'presence_present',g:'tree',name:'Presence Present',kind:'Passive',lines:['Allies in your Presence have +100 to Accuracy Rating','35% increased Attack Damage while you have an Ally in your Presence'],v:'carn',t:171,img:'n/presence_present'},
+ {id:'crushing_verdict',g:'tree',name:'Crushing Verdict',kind:'Passive',lines:['5% reduced Attack Speed','30% increased Stun Buildup','50% increased Attack Damage'],v:'carn',t:199,img:'n/crushing_verdict'},
+ {id:'lasting_trauma',g:'tree',name:'Lasting Trauma',kind:'Passive',lines:['5% reduced Attack Speed','30% increased Magnitude of Ailments you inflict','20% increased Duration of Damaging Ailments on Enemies'],v:'carn',t:201,img:'n/lasting_trauma'},
+ {id:'mass_hysteria',g:'tree',name:'Mass Hysteria',kind:'Passive',lines:['Allies in your Presence have 6% increased Attack Speed','6% increased Attack Speed'],v:'carn',t:262,img:'n/mass_hysteria'},
+ {id:'greatsword',g:'tree',name:'Greatsword',kind:'Passive',lines:['+30% to Critical Damage Bonus with Two Handed Melee Weapons','+0.3 metres to Melee Strike Range with Two Handed Weapons'],v:'carn',t:285,img:'n/greatsword'},
+ {id:'searing_heat',g:'tree',name:'Searing Heat',kind:'Passive',lines:['100% increased Flammability Magnitude','Ignites you inflict deal Damage 10% fas…'],note:'The end of the second line was hidden behind another tooltip.',v:'carn',t:288,img:'n/searing_heat'},
+ {id:'sword_damage',g:'tree',name:'Sword Damage',kind:'Small passive',lines:['12% increased Damage with Swords'],v:'kon',t:921,img:'n/sword_damage'},
+ {id:'crushing_judgement',g:'tree',name:'Crushing Judgement',kind:'Passive',lines:['25% increased Armour Break Duration','25% increased Attack Area Damage'],v:'xko',t:221,img:'n/crushing_judgement'},
+ {id:'engineering_enigma',g:'tree',name:'Engineering Enigma',kind:'Passive',lines:['Skills which Throw Traps have +1 Cooldown Use'],v:'aer',t:630,img:'n/engineering_enigma'},
+ {id:'trap_damage',g:'tree',name:'Trap Damage',kind:'Small passive',lines:['12% increased Trap Damage'],v:'aer',t:632,img:'n/trap_damage'},
+ {id:'specialty_sapper',g:'tree',name:'Specialty Sapper',kind:'Passive',lines:['Electrocute you inflict with Hazards can be Consumed an additional time','Freeze you inflict with Hazards can be Consumed an additional time','Traps have 10% Surpassing Chance to Rearm'],v:'aer',t:633,img:'n/specialty_sapper'},
+ {id:'catalytic_trigger',g:'tree',name:'Catalytic Trigger',kind:'Passive',lines:['10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps'],v:'aer',t:635,img:'n/catalytic_trigger'},
+ {id:'clever_construction',g:'tree',name:'Clever Construction',kind:'Notable',lines:['+1 to Level of all Trap Skills','+1 to Trap Limit'],v:'aer',t:641,img:'n/clever_construction'},
+ {id:'tcrr_ring',g:'tree',name:'Trap Cooldown Recovery Rate',kind:'Small passive',lines:['10% increased Cooldown Recovery Rate for throwing Traps'],note:'Upper-left node of the trap ring beside Engineering Enigma.',v:'aer',t:631,img:'n/tcrr'},
+ {id:'tcrr_eye',g:'tree',name:'Trap Cooldown Recovery Rate',kind:'Small passive',lines:['10% increased Cooldown Recovery Rate for throwing Traps'],note:'A second copy, in the trap cluster with Clever Construction.',v:'aer',t:640,img:'n/tcrr'},
+ {id:'prosperos_pact',g:'tree',name:'Prospero’s Pact',kind:'Notable',lines:['Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:','• First Trap: 11% chance for Damage with Hits to be Lucky','• Second Trap: 33% chance for Damage with Hits to be Lucky','• Third Trap: 66% chance for Damage with Hits to be Lucky'],v:'aer',t:639,img:'n/prosperos_pact'},
+ {id:'devastating_devices',g:'tree',name:'Devastating Devices',kind:'Notable',lines:['Traps Triggered by breaking Stealth gain bonuses based on order Triggered:','• First Trap: +10% Surpassing chance to Rearm','• Second Trap: +20% Surpassing chance to Rearm','• Third Trap: +40% Surpassing chance to Rearm'],v:'aer',t:643,img:'n/devastating_devices'},
+ {id:'surpassing_rearm',g:'tree',name:'Surpassing Trap Rearm Chance',kind:'Small passive',lines:['Traps have 6% Surpassing Chance to Rearm'],v:'aer',t:643,img:'n/surpassing_rearm'},
+ {id:'delayed_danger',g:'tree',name:'Delayed Danger',kind:'Passive',lines:['30% increased Hazard Duration','40% increased Hazard Damage'],v:'pws',t:184,img:'n/delayed_danger'},
+ {id:'efficient_contraptions',g:'tree',name:'Efficient Contraptions',kind:'Passive',lines:['Hazards have 15% chance to rearm after they are triggered'],v:'pws',t:187,img:'n/efficient_contraptions'},
+ {id:'stacking_toxins',g:'tree',name:'Stacking Toxins',kind:'Passive',lines:['Targets can be affected by +1 of your Poisons at the same time','20% reduced Magnitude of Poison you inflict'],v:'pws',t:269,img:'n/stacking_toxins'},
+ {id:'building_toxins',g:'tree',name:'Building Toxins',kind:'Passive',lines:['25% reduced Poison Duration','Targets can be affected by +1 of your Poisons at the same time'],v:'pws',t:272,img:'n/building_toxins'},
+ {id:'escalating_toxins',g:'tree',name:'Escalating Toxins',kind:'Passive',lines:['10% increased Poison Duration for each Poison you have inflicted Recently, up to a maxi… 100%'],note:'Part of the line ran off the edge of the screen.',v:'pws',t:274,img:'n/escalating_toxins'},
+ {id:'escalation',g:'tree',name:'Escalation',kind:'Passive',lines:['25% increased Warcry Speed','20% increased Damage for each different Warcry you\'ve used Recently'],v:'pwd',t:134,img:'n/escalation'},
+ {id:'glorious_anticipation',g:'tree',name:'Glorious Anticipation',kind:'Passive',lines:['Skills gain 1 Glory every 2 seconds for each Rare or Unique monster in your Presence'],v:'pwd',t:134,img:'n/glorious_anticipation'},
+ {id:'aggravation',g:'tree',name:'Aggravation',kind:'Passive',lines:['10% chance to Aggravate Bleeding on targets you Hit with Attacks'],v:'pwd',t:300,img:'n/aggravation'},
+ {id:'fast_acting_toxins',g:'tree',name:'Fast Acting Toxins',kind:'Passive',lines:['Damaging Ailments deal damage 12% faster'],v:'pwd',t:328,img:'n/fast_acting_toxins'},
+ {id:'spirit_bond',g:'tree',name:'Spirit Bond',kind:'Notable',lines:['30% increased Totem Life','30% increased Totem Duration'],v:'funk',t:250,img:'n/spirit_bond'},
+ {id:'ancestral_artifice',g:'tree',name:'Ancestral Artifice',kind:'Notable',lines:['Melee Attack Skills have +1 to maximum number of Summoned Totems'],v:'funk',t:301,img:'n/ancestral_artifice'},
+ {id:'vassal_ktash',g:'knight',name:'Vassal of K’Tash',kind:'Infernalist ascendancy',lines:['Grants Skill: Demon Magus'],v:'funkI',t:4,img:'n/vassal_ktash'},
+ {id:'bannerlord',g:'knight',name:'Bannerlord',kind:'Ascendancy, pick one',lines:[],opts:[['Grants Skill: Maraketh Standard'],['Grants Skill: Karui Standard'],['Grants Skill: Vaal Standard'],['Grants Skill: Ezomyte Standard'],['Grants Skill: Kalguuran Standard']],v:'kon',t:21,img:'n/bannerlord'},
+ {id:'righteous_bastion',g:'knight',name:'Righteous Bastion',kind:'Knight ascendancy',lines:['Gain Guard for 4 seconds equal to 25% of Damage Blocked'],v:'ls1',t:20098,img:'n/righteous_bastion'},
+ {id:'esteemed_mentor',g:'knight',name:'Esteemed Mentor',kind:'Ascendancy',lines:['Grants Skill: Summon Squire'],v:'xko',t:220,img:'n/esteemed_mentor'},
+ {id:'glorious_entrance',g:'knight',name:'Glorious Entrance',kind:'Ascendancy',lines:['Grants Skill: Liberator\'s Chariot'],v:'kon',t:680,img:'n/glorious_entrance'},
+ {id:'lead_crusade',g:'knight',name:'Lead the Crusade',kind:'Ascendancy, pick one',lines:[],opts:[['15% more Damage while a single Rare or Unique enemy is in your Presence','15% less Damage taken while Surrounded'],['15% more Damage while Surrounded','15% less Damage taken while a single Rare or Unique enemy is in your Presence']],v:'kon',t:682,img:'n/lead_crusade'},
+ {id:'honourbound',g:'knight',name:'Honourbound',kind:'Ascendancy',lines:['Grants Skill: Honourbound Blade','Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence','Gain 4 Valour per 10 Glory consumed'],v:'kon',t:694,img:'n/honourbound'},
+ {id:'banner_duration',g:'knight',name:'Banner Duration',kind:'Ascendancy, small',lines:['Banner Skills have 25% increased Duration'],v:'kon',t:679,img:'n/banner_duration'},
+ {id:'glory_generation',g:'knight',name:'Glory Generation',kind:'Ascendancy, small',lines:['Skills which require Glory generate 1 Glory every 2 seconds'],v:'kon',t:681,img:'n/glory_generation'}
+];
+const places=[
+ {id:'center',cls:'start',name:'Class portrait',kind:'Tree centre',pos:[2385,2022],note:'Every class starts on the rim of this circle. The portrait changes with the class you pick.',v:'key',t:3287,img:'shadow'},
+ {id:'shadow',cls:'start',name:'Shadow start',kind:'New class',pos:[2632,1889],note:'In the keynote demo the Shadow path leaves the rim at about 2 o\'clock, heading up and right towards the trap nodes.',v:'key',t:3287,img:'shadow'},
+ {id:'ranger',cls:'start',name:'Ranger start',kind:'Class start',pos:[2630,2181],note:'About 4 o\'clock on the rim. The keynote pan follows this path down to a socket.',v:'key',t:3380,img:'socket'},
+ {id:'arena',cls:'start',name:'Duelist and Mercenary start',kind:'Class start',pos:[2383,2323],note:'6 o\'clock, shown with a gladiator-arena portrait. Developers say the Duelist shares the Mercenary\'s start, and the playtest Duelists all path down from here.',v:'key',t:3284,img:'arena'},
+ {id:'socket',cls:'sock',name:'Jewel socket inside a cluster',kind:'Jewel socket',pos:[3557,3376],note:'One of the roughly 60 new sockets, set inside a cluster instead of on a highway. The blue ring is the radius for radius jewels.',v:'key',t:3390,img:'socket'}
+];
+for(const n of [...nodes,...places])if(n.pos)n.pos=[n.pos[0],n.pos[1]+460];
+const ND=(window.NODES||{nodes:[],snap:{}});const NN=ND.nodes;
+for(const n of nodes){const sn=ND.snap[n.id];if(sn){const q=NN[sn[0]];n.pos=[q[0],q[1]];n.nodeIx=sn[0]}}
+const SOCKS=[[2664,172],[2104,202],[2383,255],[3252,397],[2057,735],[2652,776],[3627,883],[3118,922],[1882,1152],[778,1170],[4121,1188],[2192,1231],[1322,1244],[2688,1264],[3638,1289],[943,1404],[462,1440],[4467,1485],[3229,1573],[1504,1635],[323,1733],[3849,1809],[3148,1869],[4329,1961],[666,1991],[1169,2086],[319,2198],[3610,2279],[4238,2298],[756,2394],[1361,2701],[3416,2801],[1189,2885],[3587,2923],[4626,2964],[4073,3014],[712,3017],[3428,3185],[3152,3237],[443,3364],[1621,3366],[4584,3398],[1015,3506],[393,3566],[2009,3573],[2673,3639],[4189,3707],[695,3751],[3558,3841],[1371,3850],[2745,3853],[1028,4171],[3760,4189],[1681,4199],[2721,4237],[2197,4241],[3248,4489],[2806,4647],[1720,4783],[2382,4824]];
+const pins=[...places,...nodes.filter(n=>n.pos&&n.g!=='knight').map(n=>({...n,cls:''}))];
+const byIx={};for(const n of nodes)if(n.nodeIx!=null)byIx[n.nodeIx]=n;
+document.getElementById('fN').textContent=nodes.filter(n=>n.lines.length||n.opts).length;
+document.getElementById('fP').textContent=nodes.filter(n=>n.pos).length;
+
+const rules=[
+ ['Tree rebuilt with hundreds of new stats; new support for fissures, ancestral boost, totems, pin, flasks, fragments, recoup, bleeding, elemental ailments and chaos','Said on stage','k',3280],
+ ['Jewel sockets leave the highways: 18 sockets become about 60, all inside clusters, and some sockets link one cluster to the next','Said on stage','k',3359],
+ ['A community stitch of the full tree circles exactly 60 sockets, spread evenly over every region; they are the red rings on the map','Community stitch','m',0],
+ ['Critical hit chance is gone from the tree. Gear gives the chance, the tree gives damage; about 60% chance is still reachable','Developer interview','i',1553],
+ ['Jewels lose some power, partly because more of them fit on the tree; the aim is roughly the same total as before','Developer interview','i',1660],
+ ['Five-modifier jewels were a bug and will not exist in 1.0','Developer interview, via creator video','v','3pV-x0E1v7o'],
+ ['Darkness (Acolyte of Chayula) becomes a keystone on the main tree','Said on stage','k',3645],
+ ['Stealth-type stats on the tree, such as smaller enemy detection radius, are planned','Developer interview','i',1832],
+ ['Weapon-set points still cannot take sockets or keystones. With sockets off the highways they path freely, and GGG is leaving Weapon Master (100 weapon-set points) as it is','Developer answer, via creator video','v','3pV-x0E1v7o'],
+ ['The Duelist shares the Mercenary\'s starting position','Developer talk, reported','w','https://pathofexile.gg/exilecon-2026-day-2'],
+ ['One Shadow demo showed 25 weapon-set points instead of 24. The reason is not known','Seen on screen','k',3306],
+ ['Impale is now the physical ailment, with at least three new impale clusters that let you apply or consume extra stacks','Playtester report','p',525],
+ ['There are nodes that reward coming out of Shroud (the Shadow\'s stealth)','Playtester report','p',323],
+ ['Fire nodes such as fire penetration sit low on the tree, near the Warrior','Playtester report','p',496],
+ ['Totem support moves onto the main tree: Spirit Bond (totem life and duration) and Ancestral Artifice (+1 melee totem)','Seen on screen','m',0],
+ ['The keynote close-ups were an earlier build in places; the overview, both playtests and the community stitch agree with each other','Comparison of sources','m',0],
+ ['Trap and hazard nodes cluster in the upper right, near the Shadow start; poison sits further right','Seen on screen','m',0],
+ ['Full patch notes about a week before the 11 December launch','Said on stage','k',3683]
+];
+const gal=[
+ ['oldtrees',3356,'Endgame trees today: everyone routes along the highways for sockets'],
+ ['arena',3284,'Arena-portrait start at 6 o\'clock'],
+ ['shadow',3287,'Shadow start and demo path'],
+ ['fire',3291,'Fire-themed nodes lit by a search'],
+ ['excruciation',3296,'Excruciation'],
+ ['thrill',3300,'Thrill of the Hunt'],
+ ['practised',3302,'Practised Hunter'],
+ ['withering',3306,'Withering Disintegration'],
+ ['tawhoa',3312,'Tawhoa\'s Overgrowth in play'],
+ ['cataclysm',3318,'Cataclysm in play'],
+ ['spring',3324,'Spring Forest in play'],
+ ['shattering',3331,'Shattering Claws in play'],
+ ['ranger_pan',3380,'Ranger path stitched from the 56:20 pan'],
+ ['socket',3390,'Socket inside a cluster, with its radius'],
+ ['play_duelist',170,'Playtest Duelist tree, hovering Defiance','carn'],
+ ['play_knight',682,'Knight ascendancy screen, Lead the Crusade','kon'],
+ ['play_traps',633,'Trap cluster near the Shadow, Specialty Sapper','aer'],
+ ['play_poison',272,'Poison cluster, Building Toxins','pws']
+];
+
+const link=(t,v='key')=>{const [id,label]=VID[v];return `<a href="https://www.youtube.com/watch?v=${id}&t=${t}s">${esc(label)} ${ts(t)}</a>`};
+const isMap=n=>!!n.pos&&n.g;
+const tipHTML=(n,thumb)=>`<article class="tip" data-id="${esc(n.id)}">${thumb&&n.img?`<button class="thumb${n.img.startsWith('n/')?' crop':''}" data-img="${esc(n.img)}" data-cap="${esc(n.name)}"><img loading="lazy" src="img/${esc(n.img)}.jpg" alt="Frame showing ${esc(n.name)}"></button>`:''}<h3>${esc(n.name)}<span class="k">${esc(n.kind)}</span></h3><div class="b">${(n.lines||[]).map(l=>`<p class="mod">${esc(l)}</p>`).join('')}${(n.opts||[]).map((o,i)=>`<p class="opt"><span class="meta">Option ${i+1}</span><br>${o.map(l=>`<span class="mod">${esc(l)}</span>`).join('<br>')}</p>`).join('')}${n.flav?`<p class="flav">${esc(n.flav)}</p>`:''}${n.note?`<p>${esc(n.note)}</p>`:''}<p class="meta">${isMap(n)?(thumb?`<button class="flyto" data-fly="${esc(n.id)}">Show on map</button> · `:'<span class="tag y">On the map</span>'):(n.g==='knight'?'<span class="tag">Ascendancy</span>':(n.lines&&n.lines.length?'<span class="tag n">Location not identified</span>':''))}${link(n.t,n.v)}</p></div></article>`;
+for(const g of ['tree','key','knight'])document.getElementById('nodes-'+g).innerHTML=nodes.filter(n=>n.g===g).map(n=>tipHTML(n,true)).join('');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let shown=0;
+ for(const g of ['tree','key','knight']){let c=0;document.querySelectorAll('#nodes-'+g+' .tip').forEach(el=>{const n=nodes.find(m=>m.id===el.dataset.id);const hit=!v||(n.name+' '+(n.lines||[]).join(' ')+' '+(n.opts||[]).flat().join(' ')).toLowerCase().includes(v);el.hidden=!hit;if(hit)c++});document.getElementById('g-'+g).hidden=!c;shown+=c}
+ document.getElementById('none').hidden=!!shown});
+
+const srcCell=r=>r[2]==='k'?link(r[3]):r[2]==='p'?`<a href="https://www.youtube.com/watch?v=3ZkSOgvr2bs&t=${r[3]}s">Palsteron ${ts(r[3])}</a>`:r[2]==='i'?`<a href="${INT}${r[3]}s">interview ${ts(r[3])}</a>`:r[2]==='v'?`<a href="https://www.youtube.com/watch?v=${r[3]}">creator video</a>`:r[2]==='m'?'Pins on this map':`<a href="${r[3]}">pathofexile.gg</a>`;
+document.querySelector('#rules tbody').innerHTML=rules.map(r=>`<tr><td data-l="Change">${esc(r[0])}</td><td data-l="Status"><span class="tag ${r[1].startsWith('Said')||r[1].startsWith('Seen')?'y':''}">${esc(r[1])}</span></td><td data-l="Source">${srcCell(r)}</td></tr>`).join('');
+
+const galEl=document.getElementById('gal');
+galEl.innerHTML=gal.map(g=>`<figure><button class="thumb" data-img="${g[0]}" data-cap="${esc(g[2])}"><img loading="lazy" src="img/${g[0]}.jpg" alt="${esc(g[2])}"></button><figcaption>${esc(g[2])}. ${link(g[1],g[3]||'key')}</figcaption></figure>`).join('');
+const step=d=>galEl.scrollBy({left:d*galEl.clientWidth*.8,behavior:'smooth'});
+document.getElementById('gprev').onclick=()=>step(-1);
+document.getElementById('gnext').onclick=()=>step(1);
+galEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+const closeLb=()=>lb.classList.remove('open');
+document.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;lbimg.src='img/'+b.dataset.img+'.jpg';lbimg.alt=b.dataset.cap;lbcap.textContent=b.dataset.cap;lb.classList.add('open');document.getElementById('lbx').focus()});
+lb.addEventListener('click',e=>{if(e.target!==lbimg)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* map viewer */
+const vw=document.getElementById('viewer'),st=document.getElementById('stage'),card=document.getElementById('card'),map=document.getElementById('map');
+st.style.width=W+'px';st.style.height=H+'px';
+const big=new Image();big.onload=()=>{map.src=big.src};big.src='img/map.jpg';
+let s=1,x=0,y=0,minS=.1;
+const apply=()=>{st.style.transform=`translate(${x}px,${y}px) scale(${s})`;st.style.setProperty('--inv',(1/s).toFixed(4));st.classList.toggle('far',s<.3)};
+const fit=()=>{const r=vw.getBoundingClientRect();s=Math.min(r.width/W,r.height/H)*.98;minS=s*.8;x=(r.width-W*s)/2;y=(r.height-H*s)/2;apply()};
+const zoomAt=(f,cx,cy)=>{const ns=Math.max(minS,Math.min(1.6,s*f));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()};
+const centre=()=>{const r=vw.getBoundingClientRect();return[r.width/2,r.height/2]};
+document.getElementById('zin').onclick=()=>zoomAt(1.5,...centre());
+document.getElementById('zout').onclick=()=>zoomAt(1/1.5,...centre());
+document.getElementById('fit').onclick=fit;
+const pb=document.getElementById('pins');
+pb.onclick=()=>{const on=pb.getAttribute('aria-pressed')!=='true';pb.setAttribute('aria-pressed',on);st.querySelectorAll('.pin').forEach(p=>p.hidden=!on)};
+vw.addEventListener('wheel',e=>{e.preventDefault();const r=vw.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let last=null,moved=0;
+vw.addEventListener('pointerdown',e=>{if(e.target.closest('.tools'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0});
+vw.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const r=vw.getBoundingClientRect();
+ if(moved>4&&!vw.hasPointerCapture(e.pointerId)){vw.setPointerCapture(e.pointerId);vw.classList.add('drag')}
+ if(pts.size===2){const [a,b]=[...pts.values()];const d0=Math.hypot(a[0]-b[0],a[1]-b[1]);pts.set(e.pointerId,[e.clientX,e.clientY]);const [c,d]=[...pts.values()];const d1=Math.hypot(c[0]-d[0],c[1]-d[1]);if(d0>0)zoomAt(d1/d0,(c[0]+d[0])/2-r.left,(c[1]+d[1])/2-r.top);moved+=5;return}
+ x+=e.clientX-p[0];y+=e.clientY-p[1];moved+=Math.abs(e.clientX-p[0])+Math.abs(e.clientY-p[1]);pts.set(e.pointerId,[e.clientX,e.clientY]);apply()});
+const up=e=>{pts.delete(e.pointerId);if(!pts.size)vw.classList.remove('drag')};
+vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
+vw.addEventListener('dblclick',e=>{if(e.target.closest('.tools,.pin'))return;const r=vw.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+
+const show=p=>{st.querySelectorAll('.pin').forEach(el=>el.classList.toggle('on',el.dataset.id===p.id));card.innerHTML=tipHTML({...p,lines:p.lines||[],pos:p.pos},false)};
+{const TN={s:['#cfc6b4',13],n:['#e6b35a',22],k:['#ff6a3d',32],j:['#ff4d4d',0]};
+ let svg='<svg class="nl" id="nl" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+ for(let i=0;i<NN.length;i++){const q=NN[i],t=TN[q[2]];if(!t[1])continue;svg+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+t[1]+'" stroke="'+(byIx[i]?'#7cf07c':t[0])+'"'+(byIx[i]?' stroke-width="3"':'')+'/>'}
+ st.insertAdjacentHTML('beforeend',svg+'<circle id="sel" r="30" cx="-99" cy="-99"/></svg>')}
+const nb=document.getElementById('nodesB');
+nb.onclick=()=>{const on=nb.getAttribute('aria-pressed')!=='true';nb.setAttribute('aria-pressed',on);document.getElementById('nl').classList.toggle('off',!on)};
+const clock=(x,y)=>{const a=Math.atan2(x-2385,-(y-2482));let h=Math.round(((a<0?a+2*Math.PI:a)/(2*Math.PI))*12);if(h===0)h=12;const r=Math.hypot(x-2385,y-2482);return h+' o’clock, '+(r<900?'inner':r<1600?'middle':'outer')+' ring'};
+const TNAME={s:'Small passive',n:'Notable',k:'Large node, likely keystone',j:'Jewel socket'};
+const showNode=i=>{const q=NN[i];const sel=document.getElementById('sel');sel.setAttribute('cx',q[0]);sel.setAttribute('cy',q[1]);sel.setAttribute('r',q[2]==='k'?44:q[2]==='n'?32:24);
+ st.querySelectorAll('.pin').forEach(el=>el.classList.remove('on'));
+ const k=byIx[i];if(k){card.innerHTML=tipHTML({...k},false);return}
+ card.innerHTML=`<article class="tip"><h3>${TNAME[q[2]]} #${i+1}<span class="k">${clock(q[0],q[1])}</span></h3><div class="b"><p>${q[2]==='j'?'Socket position from the community stitch of the whole tree.':'Its text has not been shown in any footage yet. Position and size come from the ExileCon overview.'}</p><p class="meta">Size class is estimated from how large the node looks.</p></div></article>`};
+st.addEventListener('click',e=>{if(e.target.closest('.pin')||moved>6)return;const r=st.getBoundingClientRect();const mx=(e.clientX-r.left)/s,my=(e.clientY-r.top)/s;let bi=-1,bd=1e9;for(let i=0;i<NN.length;i++){const d=(NN[i][0]-mx)**2+(NN[i][1]-my)**2;if(d<bd){bd=d;bi=i}}if(bi>=0&&bd<60*60)showNode(bi)});
+document.getElementById('fNodes').textContent=NN.length.toLocaleString();
+st.insertAdjacentHTML('beforeend',SOCKS.map((p,i)=>`<span class="sk" style="left:${p[0]}px;top:${p[1]}px" title="Jewel socket ${i+1}"></span>`).join(''));
+const sb=document.getElementById('socks');
+sb.onclick=()=>{const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',on);st.querySelectorAll('.sk').forEach(e=>e.hidden=!on)};
+document.getElementById('fS').textContent=SOCKS.length;
+st.insertAdjacentHTML('beforeend',pins.map(p=>`<button class="pin ${p.cls}${p.kind==='Keystone'?' key':''}" data-id="${esc(p.id)}" style="left:${p.pos[0]}px;top:${p.pos[1]}px" aria-label="${esc(p.name)}" title="${esc(p.name)}"><i></i></button>`).join(''));
+const centreOn=(p,ns)=>{const r=vw.getBoundingClientRect();x=r.width/2-p.pos[0]*ns;y=r.height/2-p.pos[1]*ns;s=ns;apply()};
+st.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b||moved>6)return;const p=pins.find(q=>q.id===b.dataset.id);show(p);if(s<.35)centreOn(p,.5)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;const p=pins.find(q=>q.id===b.dataset.fly);if(!p)return;if(pb.getAttribute('aria-pressed')!=='true')pb.click();vw.scrollIntoView({behavior:'smooth',block:'start'});show(p);centreOn(p,.6)});
+st.addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(pins.find(q=>q.id===b.dataset.id))}});
+const ro=new ResizeObserver(fit);ro.observe(vw);
+fit();show(places[1]);
+}
+</script>
+</body>
+</html>
