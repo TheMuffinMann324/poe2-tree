@@ -26,6 +26,7 @@ The developers of Path of Exile 2. All game art, names and footage belong to the
 | [ExileCon 2026, Day 1 livestream](https://www.youtube.com/watch?v=8FKW2rKJyxA) | Hands-on demo footage: Righteous Bastion, and a second view of Thrill of the Hunt and Practised Hunter |
 | [ExileCon 2026, Day 2 livestream](https://www.youtube.com/watch?v=8CEAhCzmXJM) | Scanned for tree footage |
 | [ExileCon 2026: Path of Exile 2 Q&A](https://www.youtube.com/watch?v=1l_XWh5Weac) | Developer answers on the tree and ailments |
+| [Path of Exile 2: The Infiltrator Ascendancy Showcase](https://www.youtube.com/watch?v=XdfmZydfO0Y) | The whole Infiltrator ascendancy: The Grand Heist, Izaro's Prototype, Target: Cadigan's Forge, Target: The Lord's Labyrinth, Target: Maligaro's Workshop, Expert Planning, Stolen Sight, Perfect Crime; plus the tree notables Dissimulation and Deceptive Coin |
 
 ### Creators
 
@@ -40,6 +41,13 @@ The developers of Path of Exile 2. All game art, names and footage belong to the
 | **XKOMODOTCOM** | [Path of Exile 2 1.0: Aku Sudah Coba Shadow, Duelist & Act 5!](https://www.youtube.com/watch?v=NglnkxIue1M) | Sharp map detail, Crushing Judgement, Esteemed Mentor |
 | **FunkehChicken** | [Major Totem Changes found in ExileCon Play Test Demos](https://www.youtube.com/watch?v=Ue-u50j9v7E) | Spirit Bond, Ancestral Artifice |
 | **FunkehChicken** | [Infernalist Changes from ExileCon Play Test Demo](https://www.youtube.com/watch?v=p2d2yBwFbFY) | Vassal of K'Tash |
+| **Ulfhednar** | [This Warcry Makes Shadow OP – No Cooldown, Doesn't Break Stealth](https://www.youtube.com/watch?v=9mbYsi9wtAk) | Roaring Cries, Admonisher, Howling Beast |
+| **P4wnyhof** | [The Infiltrator Fixes the Shadow's Biggest Problems](https://www.youtube.com/watch?v=PS4e3-JXwH0) | The Power Within |
+| **Talkative Tri** | [5 Hours With PoE2's NEW Classes... Here's My Verdict!](https://www.youtube.com/watch?v=iiGNn_t7jNM) | Armour and Evasion (Knight), and Honourbound at 5 Valour, showing numbers changing between builds |
+| **Rakin** | [Shadow e Duelista testados – review do teste da 1.0](https://www.youtube.com/watch?v=ZbKBrqROSVw) | Brazil World Tour playtest footage (scanned) |
+| **VIITERO** | [Path of Exile 2 no Brasil! Testei a nova liga 1.0 no World Tour](https://www.youtube.com/watch?v=9zn36IjEcI0) | Brazil World Tour playtest footage (scanned) |
+| **Chacal** | [Vou testar o futuro de Path of Exile 2 antes do lançamento](https://www.youtube.com/watch?v=jCe5rfUb4oc) | Second views of Excruciation, Thrill of the Hunt, Esteemed Mentor |
+| **Kondyss** | [Przeszedłem akt 1 Duelist](https://www.youtube.com/watch?v=A5G3lbQicy4) | Scanned for tree footage |
 | **Palsteron** | [GGG Let Me Play Shadow in PoE 2 – And I Loved It](https://www.youtube.com/watch?v=3ZkSOgvr2bs) | Playtester notes on impale clusters, Shroud nodes and fire placement |
 | **MisoxShiru** | [Behind the Scenes Interview with Jonathan & Mark About 1.0 at ExileCon 2026](https://www.youtube.com/watch?v=a99hc0uDcPY) | Developer remarks on crit, jewels and stealth stats |
 | **Dreamcore** | [The New Passive Tree has BIG Implications for Weapon Master in 1.0](https://www.youtube.com/watch?v=3pV-x0E1v7o) | Weapon-set points and jewel changes |
