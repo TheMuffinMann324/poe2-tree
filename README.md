@@ -33,7 +33,7 @@ The developers of Path of Exile 2. All game art, names and footage belong to the
 | Creator | Video | Used for |
 |---|---|---|
 | **KpShamino** | [Path Of Exile 2 – 1.0 Skill Tree From Exilecon](https://www.youtube.com/watch?v=bGS9DwVkZDc) | The full-tree overview the whole map is built on |
-| **cArn_** | [Cyclone looks INSANE in Path of Exile 2 – Duelist, Swords and Act 5](https://www.youtube.com/watch?v=QV-IcWqo4uA) | Sharp map detail and 10 nodes: Saqawal's Hide, Saqawal's Talon, Heavy Weaponry, Defiance, Presence Present, Crushing Verdict, Lasting Trauma, Mass Hysteria, Greatsword, Searing Heat |
+| **cArn_** | [Cyclone looks INSANE in Path of Exile 2 – Duelist, Swords and Act 5](https://www.youtube.com/watch?v=QV-IcWqo4uA) | Sharp map detail and 10 nodes: Saqawal's Hide, Saqawal's Talon, Heavy Weaponry, Defiance, Presence Present, Crushing Verdict, Lasting Trauma, Mass Hysteria, Greatsword, Searing Heat, plus the Knight node Oathsworn |
 | **Kondyss** | [ZBUFFOWALI GO! – Zagraem Duelist jeszcze raz przed premierą w Path of Exile 2](https://www.youtube.com/watch?v=-Zcoqb4Li0o) | Knight ascendancy (Bannerlord, Glorious Entrance, Lead the Crusade, Honourbound, Banner Duration, Glory Generation) and Sword Damage |
 | **aer0planeGaming** | [So GGG invited me to playtest traps in A5](https://www.youtube.com/watch?v=47YFmNhOJ_0) | Sharp map detail and both trap clusters: Engineering Enigma, Trap Damage, Specialty Sapper, Catalytic Trigger, Clever Construction, Prospero's Pact, Devastating Devices, Surpassing Trap Rearm Chance, Trap Cooldown Recovery Rate |
 | **P4wnyhof** | [The Shadow Is Going to Be a Menace in PoE 2 1.0](https://www.youtube.com/watch?v=IdkA4ZJs3bo) | Stacking Toxins, Building Toxins, Escalating Toxins, Delayed Danger, Efficient Contraptions |
@@ -44,6 +44,10 @@ The developers of Path of Exile 2. All game art, names and footage belong to the
 | **Ulfhednar** | [This Warcry Makes Shadow OP – No Cooldown, Doesn't Break Stealth](https://www.youtube.com/watch?v=9mbYsi9wtAk) | Roaring Cries, Admonisher, Howling Beast |
 | **P4wnyhof** | [The Infiltrator Fixes the Shadow's Biggest Problems](https://www.youtube.com/watch?v=PS4e3-JXwH0) | The Power Within |
 | **Talkative Tri** | [5 Hours With PoE2's NEW Classes... Here's My Verdict!](https://www.youtube.com/watch?v=iiGNn_t7jNM) | Armour and Evasion (Knight), and Honourbound at 5 Valour, showing numbers changing between builds |
+| **GhazzyTV** | [I Was Wrong About PoE 2's Duelist...](https://www.youtube.com/watch?v=o4jKFKQoQew) | Full Counter, Unexpected Finesse, Shield Defences, Pile On, Spirit of Daresso |
+| **Fubgun** | [Duelist Looks Insane, New Gameplay – Path of Exile 2](https://www.youtube.com/watch?v=mrCcCMW3lfk) | Second view of Full Counter |
+| **Peuget2** | [Daggers Damage is INSANE! New Footage of Shadow is Crazy](https://www.youtube.com/watch?v=MwRiPxAqVv4) | Hazard Area of Effect, Trap Damage and Trap Cooldown Recovery Rate |
+| **GameV** | [New Shadow & Duelist Gameplay](https://www.youtube.com/watch?v=2bST1HEU8K4) | Companion Damage (Knight) |
 | **Rakin** | [Shadow e Duelista testados – review do teste da 1.0](https://www.youtube.com/watch?v=ZbKBrqROSVw) | Brazil World Tour playtest footage (scanned) |
 | **VIITERO** | [Path of Exile 2 no Brasil! Testei a nova liga 1.0 no World Tour](https://www.youtube.com/watch?v=9zn36IjEcI0) | Brazil World Tour playtest footage (scanned) |
 | **Chacal** | [Vou testar o futuro de Path of Exile 2 antes do lançamento](https://www.youtube.com/watch?v=jCe5rfUb4oc) | Second views of Excruciation, Thrill of the Hunt, Esteemed Mentor |
