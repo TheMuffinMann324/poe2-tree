@@ -48,6 +48,7 @@ The developers of Path of Exile 2. All game art, names and footage belong to the
 | **Fubgun** | [Duelist Looks Insane, New Gameplay – Path of Exile 2](https://www.youtube.com/watch?v=mrCcCMW3lfk) | Second view of Full Counter |
 | **Peuget2** | [Daggers Damage is INSANE! New Footage of Shadow is Crazy](https://www.youtube.com/watch?v=MwRiPxAqVv4) | Hazard Area of Effect, Trap Damage and Trap Cooldown Recovery Rate |
 | **GameV** | [New Shadow & Duelist Gameplay](https://www.youtube.com/watch?v=2bST1HEU8K4) | Companion Damage (Knight) |
+| **ZiggyD Gaming** | [SHADOW Act 1 Campaign Leveling Showcase – Path of Exile 2 1.0](https://www.youtube.com/watch?v=fzvPz29UOCs) | Nimble Hands, Shadewalk, Weak Points, Eye for Trouble, Careful Planning, and small Attack Damage and Evasion and Energy Shield nodes around the Shadow start |
 | **Rakin** | [Shadow e Duelista testados – review do teste da 1.0](https://www.youtube.com/watch?v=ZbKBrqROSVw) | Brazil World Tour playtest footage (scanned) |
 | **VIITERO** | [Path of Exile 2 no Brasil! Testei a nova liga 1.0 no World Tour](https://www.youtube.com/watch?v=9zn36IjEcI0) | Brazil World Tour playtest footage (scanned) |
 | **Chacal** | [Vou testar o futuro de Path of Exile 2 antes do lançamento](https://www.youtube.com/watch?v=jCe5rfUb4oc) | Second views of Excruciation, Thrill of the Hunt, Esteemed Mentor |

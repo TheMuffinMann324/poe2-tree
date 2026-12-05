@@ -193,7 +193,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line)}
     <span class="eyebrow">Unofficial fan reconstruction</span>
     <h1>Path of Exile 2 · 1.0 passive tree</h1>
     <p class="sub">The rebuilt tree as far as public footage shows it, combining the ExileCon 2026 overview, the keynote pans, frames from creator playtests and a community socket map, with every node whose text has appeared on screen.</p>
-    <div class="meta"><span class="pill"><span class="dot"></span>Patch notes expected around 4 December</span><span class="pill">Launch 11 December 2026</span><span class="pill">Updated 3 December 2026</span></div>
+    <div class="meta"><span class="pill"><span class="dot"></span>Patch notes expected around 4 December</span><span class="pill">Launch 11 December 2026</span><span class="pill">Updated 5 December 2026</span></div>
     <div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><strong>Everything here is subject to change before launch, and most of it probably already has.</strong><p>This page is built from pre-release ExileCon demos and playtest builds, not the live game. Node names, numbers, positions and whole clusters can differ in 1.0. Treat it as information to get an early understanding of the new tree, not as a build planner, and check the official patch notes once they are out.</p></div></div>
     <div class="stats" aria-label="Key figures">
       <div class="stat"><b id="fNodes">4,134</b><span>Nodes located on the map</span></div>
@@ -354,7 +354,7 @@ const W=4880,H=5000;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ts=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 
-const VID={key:['yul3Bt_irNY','keynote'],carn:['QV-IcWqo4uA','cArn_'],kon:['-Zcoqb4Li0o','Kondyss'],aer:['47YFmNhOJ_0','aer0planeGaming'],pws:['IdkA4ZJs3bo','P4wnyhof Shadow'],pwd:['yBeJ6zpV-as','P4wnyhof Duelist'],xko:['NglnkxIue1M','XKOMODOTCOM'],funk:['Ue-u50j9v7E','FunkehChicken'],funkI:['p2d2yBwFbFY','FunkehChicken'],ls1:['8FKW2rKJyxA','ExileCon Day 1 stream'],infil:['XdfmZydfO0Y','GGG Infiltrator showcase'],ulf:['9mbYsi9wtAk','Ulfhednar'],pwi:['PS4e3-JXwH0','P4wnyhof Infiltrator'],tri:['iiGNn_t7jNM','Talkative Tri'],ghz:['o4jKFKQoQew','GhazzyTV'],peu:['MwRiPxAqVv4','Peuget2'],gamev:['2bST1HEU8K4','GameV']};
+const VID={key:['yul3Bt_irNY','keynote'],carn:['QV-IcWqo4uA','cArn_'],kon:['-Zcoqb4Li0o','Kondyss'],aer:['47YFmNhOJ_0','aer0planeGaming'],pws:['IdkA4ZJs3bo','P4wnyhof Shadow'],pwd:['yBeJ6zpV-as','P4wnyhof Duelist'],xko:['NglnkxIue1M','XKOMODOTCOM'],funk:['Ue-u50j9v7E','FunkehChicken'],funkI:['p2d2yBwFbFY','FunkehChicken'],ls1:['8FKW2rKJyxA','ExileCon Day 1 stream'],infil:['XdfmZydfO0Y','GGG Infiltrator showcase'],ulf:['9mbYsi9wtAk','Ulfhednar'],pwi:['PS4e3-JXwH0','P4wnyhof Infiltrator'],tri:['iiGNn_t7jNM','Talkative Tri'],ghz:['o4jKFKQoQew','GhazzyTV'],peu:['MwRiPxAqVv4','Peuget2'],gamev:['2bST1HEU8K4','GameV'],zig:['fzvPz29UOCs','ZiggyD Gaming']};
 const nodes=[
  {id:'thrill',g:'key',name:'Thrill of the Hunt',kind:'Notable',lines:['Recover 3% of maximum Life on Killing a Bleeding Enemy','Gain 3 Rage when you kill a Bleeding Enemy'],v:'key',t:3300,img:'thrill'},
  {id:'practised',g:'key',name:'Practised Hunter',kind:'Notable',lines:['30% increased Damage if you\'ve killed a Bleeding Enemy Recently'],v:'key',t:3302,img:'practised'},
@@ -380,6 +380,15 @@ const nodes=[
  {id:'spirit_daresso',g:'tree',name:'Spirit of Daresso',kind:'Notable',lines:['Sword Skills used from Ready Stance have a 20% chance to create an Afterimage'],v:'ghz',t:388,img:'n/spirit_daresso'},
  {id:'hazard_aoe',g:'tree',name:'Hazard Area of Effect',kind:'Passive',lines:['6% increased Hazard Area of Effect'],v:'peu',t:284,img:'n/hazard_aoe'},
  {id:'trap_dmg_cdr',g:'tree',name:'Trap Damage and Trap Cooldown Recovery Rate',kind:'Passive',lines:['6% increased Trap Damage','6% increased Cooldown Recovery Rate for throwing Traps'],v:'peu',t:47,img:'n/trap_dmg_cdr'},
+ {id:'nimble_hands',g:'tree',name:'Nimble Hands',kind:'Passive',lines:['8% increased Skill Speed', '+5 to Dexterity and Intelligence'],v:'zig',t:171,img:'n/nimble_hands'},
+ {id:'shadewalk',g:'tree',name:'Shadewalk',kind:'Passive',lines:['4% increased Movement Speed', '15% increased Mana Regeneration Rate', '+5 to Dexterity and Intelligence'],v:'zig',t:172,img:'n/shadewalk'},
+ {id:'attack_damage_shadow',g:'tree',name:'Attack Damage',kind:'Passive, next to the Shadow start',lines:['10% increased Attack Damage'],v:'zig',t:174,img:'n/attack_damage_shadow'},
+ {id:'evasion_es_small',g:'tree',name:'Evasion and Energy Shield',kind:'Passive, next to the Shadow start',lines:['+8 to Evasion Rating', '+5 to maximum Energy Shield'],v:'zig',t:171,img:'n/evasion_es_small'},
+ {id:'weak_points',g:'tree',name:'Weak Points',kind:'Notable',lines:['20% increased Damage if your Hits have Extracted Impale in the past 8 seconds', '20% increased Damage if you’ve inflicted a Damaging Ailment in the past 8 seconds', '10% increased Duration of Damaging Ailments on Enemies'],v:'zig',t:1178,img:'n/weak_points'},
+ {id:'evasion_es_12',g:'tree',name:'Evasion and Energy Shield',kind:'Passive',lines:['12% increased Evasion Rating', '12% increased maximum Energy Shield'],v:'zig',t:1932,img:'n/evasion_es_12'},
+ {id:'eye_for_trouble',g:'tree',name:'Eye for Trouble',kind:'Notable',lines:['30% increased Damage against High Alert Enemies', '30% increased Flask Charges gained on kill from High Alert Enemies'],v:'zig',t:1933,img:'n/eye_for_trouble'},
+ {id:'attack_damage_b',g:'tree',name:'Attack Damage',kind:'Passive',lines:['10% increased Attack Damage'],v:'zig',t:1935,img:'n/attack_damage_b'},
+ {id:'careful_planning',g:'tree',name:'Careful Planning',kind:'Notable',lines:['5% increased Skill Speed', '15% increased Cooldown Recovery Rate'],v:'zig',t:1936,img:'n/careful_planning'},
  {id:'greatsword',g:'tree',name:'Greatsword',kind:'Passive',lines:['+30% to Critical Damage Bonus with Two Handed Melee Weapons','+0.3 metres to Melee Strike Range with Two Handed Weapons'],v:'carn',t:285,img:'n/greatsword'},
  {id:'searing_heat',g:'tree',name:'Searing Heat',kind:'Passive',lines:['100% increased Flammability Magnitude','Ignites you inflict deal Damage 10% fas…'],note:'The end of the second line was hidden behind another tooltip.',v:'carn',t:288,img:'n/searing_heat'},
  {id:'sword_damage',g:'tree',name:'Sword Damage',kind:'Small passive',lines:['12% increased Damage with Swords'],v:'kon',t:921,img:'n/sword_damage'},
